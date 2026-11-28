@@ -939,6 +939,37 @@ body.cust #tIns{display:none!important}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background:repeating-linear-gradient(0deg,transparent 0 3px,var(--glow) 3px 4px);animation:scn 9s linear infinite}
 @keyframes scn{0%{background-position:0 0}100%{background-position:0 80px}}
 @media (prefers-reduced-motion:reduce){body::before{animation:none}#suit,#lvu{animation:none!important}}
+
+.bw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}.bw div{text-align:center;font:.58rem var(--mono);letter-spacing:.06em;color:#8fb0c4;line-height:1.25}.bw svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.bw .on{color:var(--ink)}.bw .on polygon{stroke:var(--glow);fill:color-mix(in srgb,var(--glow) 18%,transparent);filter:drop-shadow(0 0 8px var(--glow))}.bw .off polygon{stroke:#ffffff22;fill:#ffffff06}.bw .off text{fill:#ffffff33}.bw .on text{fill:var(--glow)}
+.dwx{margin:10px 0;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;font:.74rem var(--mono);line-height:1.5}
+
+#tArc .fhead{display:flex;justify-content:space-between;align-items:center}
+.arb{height:6px;border-radius:99px;background:#ffffff14;overflow:hidden;margin:8px 0 10px}.arb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--glow),#fff);border-radius:99px;transition:width .6s ease}
+.ars{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 6px;margin:0 -4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ars::-webkit-scrollbar{display:none}
+.arcw{margin:8px 0 0;grid-column:1/-1;min-width:0}.arc{flex:0 0 100px;scroll-snap-align:start;border:1px solid color-mix(in srgb,var(--glow) 35%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--glow) 14%,#06121f),#06121f);border-radius:16px;padding:9px 9px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;min-height:70px;color:var(--ink);transition:transform .12s,box-shadow .2s}
+.arc:active{transform:scale(.95);box-shadow:0 0 22px color-mix(in srgb,var(--glow) 60%,transparent)}
+.arc svg{width:22px;height:22px;fill:none;stroke:var(--glow);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px var(--glow))}
+.arc b{font:700 .6rem var(--mono);letter-spacing:.08em;margin-top:3px}.arc small{font:.62rem var(--mono);color:#8fb0c4;line-height:1.3}
+#fog2{position:fixed;left:0;right:0;top:0;height:var(--H,100vh);z-index:60;background:#000;display:none}#fog2.open{display:block}
+#fgM{position:absolute;inset:0}#fog2 .leaflet-tile{filter:brightness(.92) saturate(1.2)!important}#fog2 .leaflet-container{background:#0a1520}
+#fgC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:450}
+#fgMist{position:absolute;inset:0;pointer-events:none;z-index:455;opacity:.35;mix-blend-mode:screen;background:radial-gradient(40% 30% at 20% 30%,#4a6a8a55,transparent 70%),radial-gradient(45% 35% at 80% 70%,#3a5a7a55,transparent 70%);background-size:140% 140%;animation:mist 22s ease-in-out infinite alternate}
+@keyframes mist{0%{background-position:0% 0%}100%{background-position:100% 60%}}
+#fgTop{position:absolute;z-index:600;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 10px);display:flex;justify-content:space-between;align-items:center}
+#fgTop b{font:700 .8rem var(--mono);letter-spacing:.25em;color:#fff;text-shadow:0 0 12px var(--glow)}
+.fgb{border:1px solid #ffffff44;background:#000b;color:#fff;border-radius:99px;padding:9px 14px;font:.68rem var(--mono);letter-spacing:.08em;backdrop-filter:blur(6px)}
+#fgBot{position:absolute;z-index:600;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);background:#050a12ee;border:1px solid color-mix(in srgb,var(--glow) 40%,transparent);border-radius:16px;padding:12px 14px;backdrop-filter:blur(8px)}
+#fgRk{display:flex;justify-content:space-between;font:700 .78rem var(--mono);letter-spacing:.12em}#fgRk span{color:var(--glow)}
+#fgSt{font:.66rem var(--mono);color:#8fb0c4;margin:6px 0 8px}#fgBt{display:flex;gap:8px;margin-top:10px}#fgBt button{flex:1}
+.fgme{width:16px;height:16px;border-radius:50%;background:var(--glow);border:2px solid #fff;box-shadow:0 0 0 0 var(--glow);animation:fgp 1.6s infinite}@keyframes fgp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--glow) 70%,transparent)}100%{box-shadow:0 0 0 22px transparent}}
+
+#dtB .xbtn{margin-top:8px}
+.gd h4{font:700 .64rem var(--mono);letter-spacing:.16em;color:var(--glow);margin:18px 0 6px}.gd p{margin:0 0 8px;font-size:.8rem;line-height:1.45;color:#b8d0e0}
+.gd .phr{display:flex;flex-wrap:wrap;gap:6px}.gd .phr button{border:1px solid #ffffff2a;background:#06121f;color:inherit;border-radius:99px;padding:7px 12px;font:.68rem var(--mono)}
+.gd .sc{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff10;font-size:.76rem}.gd .sc i{width:10px;height:10px;border-radius:50%;flex:0 0 auto;background:#555}.gd .sc i.ok{background:#5ee6a8;box-shadow:0 0 8px #5ee6a8}.gd .sc i.w{background:#f4a259}.gd .sc i.bad{background:#ff6b6b}.gd .sc small{margin-left:auto;color:#8fb0c4;font:.64rem var(--mono);text-align:right}
+.wk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.wk div{border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px}.wk b{display:block;font:700 1.35rem var(--mono);color:var(--ink)}.wk span{font:.6rem var(--mono);letter-spacing:.12em;color:#8fb0c4}
+.newdot{position:absolute;top:8px;right:8px;width:9px;height:9px;border-radius:50%;background:#ff6b6b;box-shadow:0 0 8px #ff6b6b}.arc{position:relative}
 </style>
 </head>
 <body>
@@ -1082,7 +1113,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
     <div class="toggles" style="margin-top:12px"><button class="pill" id="sTest">Test voice</button><button class="pill on" id="sSave">Save credits: ON</button><button class="pill" id="sWarm">Pre-load trip phrases</button></div><div class="sub" id="sCr" style="margin-top:6px;font-size:.7rem"></div>
     </details>
     <details class="dd"><summary>Backup and privacy</summary>
-    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 20</div>
+    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 24</div>
     <textarea id="bkText" class="bk" placeholder="Paste a backup here, then tap Apply" hidden></textarea>
     <button class="pill" id="bkApply" hidden style="margin-top:8px">Apply backup</button>
     <div class="note">A backup is plain text holding your places, preferences and history. Keep it private. Safari can clear a website's saved data if it is not used for a while, so add this app to your Home Screen.</div>
@@ -1237,7 +1268,7 @@ function tone(freq,t0,dur,type,vol,glideTo){
   o.type=type||'sine';o.frequency.setValueAtTime(freq,t);
   if(glideTo)o.frequency.exponentialRampToValueAtTime(glideTo,t+dur);
   g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.06,t+.02);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur+.05);
+  o.connect(g);g.connect(window._mg?window._mg(a):a.destination);o.start(t);o.stop(t+dur+.05);
 }
 const sfx={
   wake(){tone(587,0,.14,'sine',.07);tone(880,.09,.22,'sine',.07)},
@@ -1891,7 +1922,7 @@ $('lSave').onclick=()=>{
 };
 
 // ---------- backup, restore, privacy ----------
-const BK_KEYS=['jarvisCfg','fuel','jarvisHist','jarvisFills','jarvisPrefs','jarvisTrips','jarvisPark','jarvisParkPhoto','snd','hf','worker','jarvisXP','jarvisBadges','jarvisTrk','jarvisCmp','jarvisTank','jarvisTheme','jarvisRem','jarvisPins','jarvisRough','jarvisStreak','jarvisScores','jarvisCh','jarvisPB','jarvisPBcp','jarvisHaz','jarvisCust','jarvisLast','jarvisBay','jarvisNotes'];
+const BK_KEYS=['jarvisCfg','fuel','jarvisHist','jarvisFills','jarvisPrefs','jarvisTrips','jarvisPark','jarvisParkPhoto','snd','hf','worker','jarvisXP','jarvisBadges','jarvisTrk','jarvisCmp','jarvisTank','jarvisSeen','jarvisWk','jarvisFogRank','jarvisVol','jarvisHum','jarvisTheme','jarvisRem','jarvisPins','jarvisRough','jarvisStreak','jarvisScores','jarvisCh','jarvisPB','jarvisPBcp','jarvisHaz','jarvisCust','jarvisLast','jarvisBay','jarvisNotes'];
 function flash(btn,t){toast(t)}
 $('bkCopy').onclick=async()=>{
   const o={v:1,app:'jarvis',at:new Date().toISOString(),data:{}};
@@ -2595,7 +2626,7 @@ function endBoot(sound){
 if(cmd){
   booted=true;boot.remove();if(needsSetup())openSettings();setTimeout(autoLocate,1500);
   const run={briefing,work:()=>ask("How's the drive from home to work right now?"),home:()=>ask("How's the drive from work to home right now?"),leave:openLeave,fuel:openStationsMap,trip:()=>startTrip(commuteUI),park:savePark,demo:()=>startTrip(commuteUI,{demo:true}),where:()=>openGarage(null),report:()=>openReport(null),drive:()=>window.jvCmdDrive&&window.jvCmdDrive(),reveal:()=>window.jvCompOpen&&window.jvCompOpen(),brief:briefing}[cmd];
-  if(run)setTimeout(run,600);history.replaceState(null,'',location.pathname);
+  if(run)setTimeout(run,600);window.history.replaceState(null,'',location.pathname);
 }else{
   const lines=['Initialising core','Linking traffic feeds','Weather online','Tap to begin'];
   lines.forEach((t,i)=>setTimeout(()=>{if(!booted)$('bootLine').textContent=t},i*700));
@@ -3298,12 +3329,13 @@ const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null
 let C=Object.assign({on:false,name:'',lat:null,lon:null,from:'home',saved:[]},LSg(KEY,{}));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(C))}catch(e){}};
 const orgPt=()=>C.from==='here'&&here?{lat:here.lat,lon:here.lon}:homePt();
-window.CUST={get on(){return !!(C.on&&C.lat!=null)},dest:()=>C.name||'Destination',org:()=>C.from==='here'&&here?'Here':'Home',
+window.CUST={get lat(){return C.lat},get lon(){return C.lon},get on(){return !!(C.on&&C.lat!=null)},dest:()=>C.name||'Destination',org:()=>C.from==='here'&&here?'Here':'Home',
  ctx(){const b=ctx(),o=orgPt();return{...b,home:C.from==='here'&&here?'My location':(placeText('home')||'Home'),homeLL:o?{lat:o.lat,lon:o.lon}:b.homeLL,work:C.name,workLL:{lat:C.lat,lon:C.lon}}}};
 const flag=()=>document.body.classList.toggle('cust',CUST.on);flag();
 function reload(){flag();try{commuteUI=null;paintCommute();$('cMin').textContent='--';lbData=null;loadCommute();try{loadLeaveBy()}catch(e){}}catch(e){console.error(e)}}
 function pick(d){C.on=true;C.name=d.name||d.label||'Destination';C.lat=d.lat;C.lon=d.lon;dir='work';save();reload();closeUI()}
 function home(){C.on=false;save();reload();closeUI()}
+window.jvPick=pick;window.jvHomeMode=home;
 function addDest(nv){const n=(nv.name||nv.label||'Place').slice(0,22);C.saved=(C.saved||[]).filter(x=>Math.abs(x.lat-nv.lat)>1e-4||Math.abs(x.lon-nv.lon)>1e-4);C.saved.unshift({name:n,lat:nv.lat,lon:nv.lon});C.saved=C.saved.slice(0,12);pick({name:n,lat:nv.lat,lon:nv.lon})}
 const closeUI=()=>{const b=document.getElementById('subBack');b&&b.click()};
 const _sl=window.setLoc;window.setLoc=function(w,v){if(w==='favcust'){addDest(v);return}return _sl.apply(this,arguments)};
@@ -3383,7 +3415,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 function dests(){const o=[],add=(n,p)=>{if(p&&p.lat!=null&&!o.some(x=>Math.abs(x.lat-p.lat)<1e-4&&Math.abs(x.lon-p.lon)<1e-4))o.push({name:n,lat:p.lat,lon:p.lon})};
  add('Home',cfg.homeLoc);add('Work',cfg.workLoc);(LS('jarvisCust',{}).saved||[]).forEach(x=>add(x.name,x));(cfg.favs||[]).filter(Boolean).forEach(f=>add(f.name||f.label,f));return o}
 function openNd(){const L=$('ndL');L.textContent='';dests().forEach(d=>{const b=document.createElement('button');b.textContent=d.name;b.onclick=()=>{$('nd').classList.remove('open');reroute(d)};L.append(b)});if(!L.children.length)L.textContent='Add destinations in Routes first.';$('nd').classList.add('open')}
-$('xNew').onclick=openNd;$('ndx').onclick=()=>$('nd').classList.remove('open');
+window.jvDests=dests;$('xNew').onclick=openNd;$('ndx').onclick=()=>$('nd').classList.remove('open');
 const _s=window.stopTrip;window.stopTrip=function(){$('nd').classList.remove('open');return _s.apply(this,arguments)};
 const _c=window.jvClean;window.jvClean=function(t){return t.rerouted?false:_c.apply(this,arguments)};
 }catch(e){console.error('p12',e)}})();
@@ -3490,7 +3522,7 @@ function elevChart(c,ev){const x=c.getContext('2d'),W=c.width,H=c.height;x.clear
   const mn=Math.min(...ev),mx=Math.max(...ev),sp=Math.max(10,mx-mn),px=i=>i/(ev.length-1)*W,py=v=>H-14-(v-mn)/sp*(H-34);
   const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#00f0ff55');g.addColorStop(1,'#00f0ff05');x.beginPath();x.moveTo(0,H);ev.forEach((v,i)=>x.lineTo(px(i),py(v)));x.lineTo(W,H);x.closePath();x.fillStyle=g;x.fill();
   x.beginPath();ev.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.strokeStyle='#00f0ff';x.lineWidth=H/50;x.lineJoin='round';x.stroke();
-  x.fillStyle='#8fb0c4';x.font=(H/10)+'px monospace';x.fillText(mx+' m',6,H/9+2);x.fillText(mn+' m',6,H-3)}
+  x.fillStyle='#8fb0c4';x.font=(H/10)+'px monospace';x.fillText(Math.round(mx)+' m',6,H/9+2);x.fillText(Math.round(mn)+' m',6,H-3)}
 function bbox(pts){let a=90,b=-90,c=180,d=-180;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])});return[a,b,c,d]}
 function fit(pts,W,H,pad){const[a,b,c,d]=bbox(pts),k=Math.cos((a+b)/2*Math.PI/180),w=Math.max(1e-5,(d-c)*k),h=Math.max(1e-5,b-a),s=Math.min((W-2*pad)/w,(H-2*pad)/h);
   return p=>[W/2+((p[1]-(c+d)/2)*k)*s,H/2-(p[0]-(a+b)/2)*s]}
@@ -3650,7 +3682,7 @@ const _stt=window.startTrip;window.startTrip=function(){
   try{if(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission&&!window._dmOK)DeviceMotionEvent.requestPermission().then(r=>{window._dmOK=r==='granted'}).catch(()=>{})}catch(e){}
   const o=_stt.apply(this,arguments);try{media();navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}return o};
 const _tu=window.tripUI;window.tripUI=function(al,off,spd,lv){const t=trip;
-  try{if(t&&!t.demo&&spd!=null){t._sp=spd;const n=Date.now(),h=t._sh||(t._sh=[]);h.push([n,spd]);while(h.length&&n-h[0][0]>8000)h.shift()}
+  try{if(t&&spd!=null){t._sp=spd;const n=Date.now(),h=t._sh||(t._sh=[]);h.push([n,spd]);while(h.length&&n-h[0][0]>8000)h.shift()}
     if(t&&!t.demo&&lv&&t.last&&spd>15){const R=LSg('jarvisRough',[]);for(let i=0;i<R.length;i++){const r=R[i];if(mpl(t.last.la,t.last.lo,r.la,r.lo)<200&&Date.now()-(r.w||0)>600000){r.w=Date.now();LSs('jarvisRough',R);toast('Rough road ahead');speak('Rough surface ahead.');break}}}}catch(e){}
   return _tu.apply(this,arguments)};
 // motion: potholes + impact
@@ -3694,7 +3726,7 @@ const _ft=window.finishTrip;window.finishTrip=function(){const t=trip,o=_ft.appl
 const _st=window.startTrip;window.startTrip=function(){const o=_st.apply(this,arguments);
   try{if(trip&&!trip.demo&&Date.now()-(+localStorage.jarvisSys||0)>1800000){localStorage.jarvisSys=Date.now();setTimeout(()=>speak(`Systems check complete. All green, ${title()}.`),1200);setTimeout(()=>{try{fuelGuard()}catch(e){}},9000)}}catch(e){}return o};
 // ---- fuel range guardian
-function range(){const tank=+localStorage.jarvisTank;if(!tank||!fills.length)return null;const f=fills[fills.length-1],mpg=+cfg.mpg||+cfg.mpgAuto||45;
+function range(){const tank=+localStorage.jarvisTank||(+cfg.tank>10&&+cfg.tank<200?+cfg.tank:0);if(!tank||!fills.length)return null;const f=fills[fills.length-1],mpg=+cfg.mpg||+cfg.mpgAuto||45;
   const mi=trips.filter(t=>t.ts>f.ts).reduce((a,t)=>a+(+t.mi||0),0),used=mi/mpg*GAL,left=Math.max(0,tank-used);return{mi:Math.round(left*mpg/GAL),l:left,since:Math.round(mi)}}
 function fuelGuard(){const r=range();if(!r||r.mi>=60)return;let m=`Fuel is getting low, ${title()}. About ${r.mi} miles left.`;try{const c=cheapest();if(c)m+=` Cheapest on your route is ${c.price.toFixed(1)} pence.`}catch(e){}add('j',m);speak(m)}
 // ---- parking timer + compass
@@ -3776,6 +3808,207 @@ if(dr&&window.MutationObserver){let was=false,last=0;new MutationObserver(()=>{c
   new MutationObserver(kick).observe(dr,{attributes:true,attributeFilter:['class']});setInterval(kick,3000);document.addEventListener('visibilitychange',kick);
 }
 }catch(e){console.error('p20',e)}})();
+
+;(function(){try{
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const WMO=c=>c==null?'':c===0?'clear':c<=2?'partly cloudy':c===3?'overcast':c<=48?'foggy':c<=57?'drizzle':c<=67?'rain':c<=77?'snow':c<=82?'showers':c<=86?'snow showers':'thunderstorms';
+const jget=async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),10000);try{const r=await fetch(u,{signal:c.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}};
+// ---- weather at a custom destination
+let dw=null;
+async function destWx(force){if(!CUST.on)return null;const k=CUST.lat.toFixed(3)+','+CUST.lon.toFixed(3);if(!force&&dw&&dw.k===k&&Date.now()-dw.at<600000)return dw;
+  const d=await jget('https://api.open-meteo.com/v1/forecast?latitude='+CUST.lat+'&longitude='+CUST.lon+'&current=temperature_2m,weather_code,precipitation&hourly=precipitation_probability,temperature_2m&forecast_hours=4&timezone=auto');
+  if(!d||!d.current)return dw&&dw.k===k?dw:null;const pp=(d.hourly&&d.hourly.precipitation_probability)||[];dw={k,at:Date.now(),t:Math.round(d.current.temperature_2m),desc:WMO(d.current.weather_code),code:d.current.weather_code,rain:Math.max(0,...pp.slice(0,3)),name:CUST.dest()};return dw}
+setInterval(()=>{if(CUST.on)destWx()},120000);setTimeout(()=>{if(CUST.on)destWx()},2500);
+const wline=w=>w?`${w.name}: ${w.t} degrees, ${w.desc}`+(w.rain>=50&&!/rain|shower|drizzle|storm/.test(w.desc)?`, ${w.rain} percent chance of rain soon`:''):'';
+const _bp=window.briefParts;window.briefParts=function(){const p=_bp.apply(this,arguments);try{if(CUST.on&&dw&&dw.k===CUST.lat.toFixed(3)+','+CUST.lon.toFixed(3))p.push('At '+wline(dw).replace(': ',', '))}catch(e){}return p};
+const _lc=window.loadCommute;window.loadCommute=async function(){const r=await _lc.apply(this,arguments);try{if(CUST.on)destWx(true)}catch(e){}return r};
+const _ru=window.jvRoutesUI;window.jvRoutesUI=function(b){_ru.apply(this,arguments);if(!CUST.on)return;const d=document.createElement('div');d.className='dwx';d.textContent='Checking the weather at '+CUST.dest()+'...';b.prepend(d);destWx().then(w=>{d.textContent=w?'WEATHER AT '+wline(w).toUpperCase():'Weather at '+CUST.dest()+' is not available right now.'})};
+const _tu=window.tripUI;window.tripUI=function(al,off,spd,lv){const t=trip;try{if(t&&!t.demo&&!t.dwx&&al>0.6&&CUST.on&&dw){t.dwx=1;const m='At '+wline(dw).replace(': ',', ')+'.';add('j',m);speak(m)}}catch(e){}return _tu.apply(this,arguments)};
+// ---- voice navigation
+const norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\b(the|a|my|to|at|please)\b/g,' ').replace(/\s+/g,' ').trim();
+function match(q){const L=(window.jvDests?jvDests():[]),n=norm(q);let best=null,bs=0;L.forEach(d=>{const dn=norm(d.name);let sc=0;if(dn===n)sc=10;else if(dn&&(dn.includes(n)||n.includes(dn)))sc=6;else{const a=n.split(' '),b=dn.split(' ');sc=a.filter(w=>w.length>2&&b.includes(w)).length*2}if(sc>bs){bs=sc;best=d}});return bs>=2?best:null}
+async function geocode(q){const o=cfg.homeLoc||{},u='https://photon.komoot.io/api/?limit=1&lang=en&q='+encodeURIComponent(q)+(o.lat!=null?'&lat='+o.lat+'&lon='+o.lon:'');const d=await jget(u);const f=d&&d.features&&d.features[0];if(!f)return null;const p=f.properties||{};return{name:(p.name||q).slice(0,22),lat:f.geometry.coordinates[1],lon:f.geometry.coordinates[0],full:[p.name,p.street,p.city].filter(Boolean).join(', ')}}
+function whenReady(fn){let n=0;const t=setInterval(()=>{n++;if(window.commuteUI||n>40){clearInterval(t);if(window.commuteUI)fn();else toast('The route did not load')}},500)}
+const _li=window.localIntent;
+window.localIntent=function(t){
+  try{const s=t.toLowerCase().replace(/[.,!?]/g,''),say=m=>{add('u',t);add('j',m);speak(m)};
+    const m=s.match(/\b(?:take me|navigate|drive me|get me|set course|directions|head|go|route me)\s+(?:to|towards|for)\s+(.+)$/);
+    if(m&&!/\bcar\b|\bback\b/.test(m[1])&&!/\bhome\b.*\bwork\b|\bwork\b.*\bhome\b/.test(s)){const q=m[1].trim();
+      const run=async()=>{const n=norm(q);let go=null;
+        if(/^(home|house)$/.test(n)||n==='work'||n==='office'){const dd=n==='work'||n==='office'?'work':'home';say((dd==='home'?'Taking you home':'Setting course for work')+', '+title()+'.');dir=dd;if(window.CUST.on&&window.jvHomeMode)jvHomeMode();else loadCommute();whenReady(()=>startTrip(commuteUI));return}
+        go=match(q);if(!go){add('u',t);add('j','Looking up '+q+'...');go=await geocode(q);if(!go){say('I could not find '+q+', '+title()+'. Try adding it under Routes.');return}}
+        const act=typeof trip!=='undefined'&&trip;say('Setting course for '+go.name+', '+title()+'.');
+        if(act&&!trip.demo&&window.jvReroute){window.jvReroute({name:go.name,lat:go.lat,lon:go.lon})}else{jvPick({name:go.name,lat:go.lat,lon:go.lon});whenReady(()=>startTrip(commuteUI))}};
+      run();return true}
+  }catch(e){}
+  return _li.apply(this,arguments)};
+// ---- sound pack
+let mgN=null;const vol=()=>{const v=localStorage.jarvisVol;return v==null?1:Math.max(0,Math.min(1,+v))};
+window._mg=a=>{if(!mgN||mgN.context!==a){mgN=a.createGain();mgN.connect(a.destination)}mgN.gain.value=vol();return mgN};
+Object.assign(sfx,{
+ badge(){tone(784,0,.14,'sine',.07);tone(1175,.1,.14,'sine',.07);tone(1568,.2,.4,'sine',.07)},
+ level(){[392,523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.3,'triangle',.07));tone(130,0,.7,'sawtooth',.03,260)},
+ pb(){tone(523,0,.12,'square',.04);tone(659,.12,.12,'square',.04);tone(784,.24,.12,'square',.04);tone(1047,.36,.5,'triangle',.07)},
+ bingo(){tone(880,0,.1,'sine',.07);tone(1109,.1,.1,'sine',.07);tone(1319,.2,.3,'sine',.07)},
+ ping(){tone(1400,0,.08,'sine',.05);tone(1000,.1,.12,'sine',.05)}});
+const _toast=window.toast;window.toast=function(m){try{m=String(m);if(/LEVEL UP/.test(m))sfx.level();else if(/new badge/i.test(m))sfx.badge();else if(/Bingo line|BINGO/.test(m))sfx.bingo();else if(/Rough road/.test(m))sfx.ping();else if(/reveal ready/.test(m))sfx.done()}catch(e){}return _toast.apply(this,arguments)};
+const _ft=window.finishTrip;window.finishTrip=function(){const o=_ft.apply(this,arguments);setTimeout(()=>{try{if(LSg('jarvisLast',{}).newpb)sfx.pb()}catch(e){}},700);return o};
+// engine hum (optional)
+let hum=null;const humOn=()=>localStorage.jarvisHum==='1';
+function humStop(){try{if(hum){hum.g.gain.setTargetAtTime(0,hum.a.currentTime,.1);const h=hum;hum=null;setTimeout(()=>{try{h.o1.stop();h.o2.stop()}catch(e){}},400)}}catch(e){}}
+function humTick(){try{const t=typeof trip!=='undefined'&&trip,open=document.getElementById('drive').classList.contains('open');if(!humOn()||!soundOn||!t||t.demo||!open||document.hidden||!(t._sp>3)){humStop();return}
+  const a=ac();if(!a)return;if(!hum){const o1=a.createOscillator(),o2=a.createOscillator(),f=a.createBiquadFilter(),g=a.createGain();o1.type='sawtooth';o2.type='square';f.type='lowpass';f.frequency.value=240;g.gain.value=0;o1.connect(f);o2.connect(f);f.connect(g);g.connect(window._mg(a));o1.start();o2.start();hum={a,o1,o2,g,f}}
+  const sp=t._sp,fr=38+sp*1.4;hum.o1.frequency.setTargetAtTime(fr,hum.a.currentTime,.3);hum.o2.frequency.setTargetAtTime(fr*2.01,hum.a.currentTime,.3);hum.f.frequency.setTargetAtTime(160+sp*4,hum.a.currentTime,.3);hum.g.gain.setTargetAtTime(.012*vol(),hum.a.currentTime,.3)}catch(e){}}
+setInterval(humTick,1000);
+// ---- badge wall
+const DB=[['FIRST DRIVE','First drive logged'],['SMOOTH OPERATOR','Smoothness 90+'],['CLEAN PB','New personal best'],['EARLY BIRD','3+ min ahead of plan'],['S RANK','Drive score 90+'],['LAW ABIDER','No time over the limit'],['STREAK 3','3 days in a row'],['STREAK 7','7 days in a row'],['LONG HAUL','A drive of 40+ miles'],['NIGHT OWL','Drive after 10pm'],['SCOUT','10 hazards pinned'],['LEVEL 5','Reach level 5']];
+const CB=[['first','FIRST RECORDED','Record a drive'],['fog','FOGGY COMMUTER','Drive in fog'],['rain','RAIN SURVIVOR','Drive in rain'],['snow','SNOW DAY','Drive in snow'],['storm','STORM CHASER','Drive in a storm'],['owl','MIDNIGHT OWL','Drive at night'],['zen','ZEN MASTER','Traffic Zen 90+'],['climb','HILL CLIMBER','Climb 100 m']];
+const hex=(on,txt)=>'<svg viewBox="0 0 60 60"><polygon points="30,3 55,17 55,43 30,57 5,43 5,17" stroke-width="2.5" stroke-linejoin="round"/><text x="30" y="36" text-anchor="middle" font-size="15" font-weight="700" font-family="monospace">'+txt+'</text></svg>';
+function wall(b){b.textContent='';const have=LSg('jarvisBadges',[]),cm=(LSg('jarvisCmp',{badges:{}}).badges)||{};const all=DB.map(x=>({n:x[0],d:x[1],on:have.includes(x[0])})).concat(CB.map(x=>({n:x[1],d:x[2],on:!!cm[x[0]]})));
+  const got=all.filter(x=>x.on).length,h=document.createElement('div');h.className='cph';h.textContent='BADGES '+got+' / '+all.length;b.append(h);
+  const g=document.createElement('div');g.className='bw';all.forEach(x=>{const d=document.createElement('div');d.className=x.on?'on':'off';d.innerHTML=hex(x.on,x.on?x.n.split(' ').map(w=>w[0]).join('').slice(0,3):'?');const t=document.createElement('div');t.textContent=x.on?x.n:x.d;d.append(t);g.append(d)});b.append(g)}
+window.jvBadgeWall=()=>openDetail('Badge wall',wall);
+const _cu=window.jvCompUI;window.jvCompUI=function(b){_cu.apply(this,arguments);const w=document.createElement('button');w.className='btn xbtn';w.textContent='BADGE WALL';w.onclick=()=>openDetail('Badge wall',wall);const fb=[...b.querySelectorAll('button')].find(x=>x.textContent==='FOG OF WAR MAP');fb?fb.after(w):b.append(w)};
+// ---- settings: volume + hum
+const sc=document.getElementById('sCr');if(sc){const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:10px;margin-top:10px;font:.7rem var(--mono)';row.innerHTML='<span>VOLUME</span><input type="range" id="sVol" min="0" max="1" step="0.05" style="flex:1">';
+  const hb=document.createElement('button');hb.className='pill'+(humOn()?' on':'');hb.textContent='Engine hum: '+(humOn()?'ON':'OFF');hb.onclick=()=>{const on=!humOn();localStorage.jarvisHum=on?'1':'0';hb.textContent='Engine hum: '+(on?'ON':'OFF');hb.classList.toggle('on',on);if(!on)humStop()};
+  sc.parentNode.insertBefore(row,sc);sc.parentNode.insertBefore(hb,sc);const sv=document.getElementById('sVol');sv.value=vol();sv.oninput=()=>{localStorage.jarvisVol=sv.value;if(mgN)mgN.gain.value=+sv.value};sv.onchange=()=>{try{ac();sfx.badge()}catch(e){}}}
+}catch(e){console.error('p21',e)}})();
+
+;(function(){try{
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const glow=()=>getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()||'#4cc9f0';
+const RANKS=[[0,'Newcomer'],[10,'Local'],[40,'Scout'],[120,'Explorer'],[300,'Pathfinder'],[700,'Cartographer'],[1500,'Legend']];
+let fc={n:-1,v:null};
+function stats(){const T=LSg('jarvisTrk',[]),n=T.length+':'+(T[T.length-1]||{}).id;if(fc.n===n)return fc.v;const cells=new Set();let m=0;
+  T.forEach(t=>{m+=t.d||0;let q=null;t.pts.forEach(p=>{const a=[Math.round(p[0]/.004),Math.round(p[1]/.0065)];cells.add(a[0]+','+a[1]);if(q){const st=Math.max(Math.abs(a[0]-q[0]),Math.abs(a[1]-q[1]));for(let i=1;i<st&&i<30;i++)cells.add(Math.round(q[0]+(a[0]-q[0])*i/st)+','+Math.round(q[1]+(a[1]-q[1])*i/st))}q=a})});
+  const c=cells.size;let ri=0;RANKS.forEach((r,i)=>{if(c>=r[0])ri=i});const nx=RANKS[ri+1];
+  fc={n,v:{tiles:c,km:m/1000,rank:RANKS[ri][1],ri,next:nx?nx[1]:null,need:nx?nx[0]-c:0,prog:nx?(c-RANKS[ri][0])/(nx[0]-RANKS[ri][0]):1,trips:T.length}};return fc.v}
+window.jvFogStats=stats;
+// ---- fog drawing (no ctx.filter: Safari-safe soft edges)
+let pat=null;function noise(){if(pat)return pat;const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d');for(let i=0;i<260;i++){x.fillStyle='rgba('+(120+Math.random()*80|0)+','+(160+Math.random()*60|0)+',220,'+(Math.random()*.07).toFixed(3)+')';x.fillRect(Math.random()*96,Math.random()*96,1+Math.random()*3,1+Math.random()*3)}pat=c;return c}
+function draw(c,proj,mpp,segs,rad,grow){const x=c.getContext('2d'),dp=c.width/Math.max(1,c.clientWidth||c.width);x.globalCompositeOperation='source-over';x.clearRect(0,0,c.width,c.height);
+  x.fillStyle='rgba(3,8,15,.9)';x.fillRect(0,0,c.width,c.height);x.fillStyle=x.createPattern(noise(),'repeat');x.fillRect(0,0,c.width,c.height);
+  const w=Math.max(20,2*rad/mpp)*dp*grow;if(w<2)return;const path=()=>{segs.forEach(seg=>{x.beginPath();seg.forEach((p,i)=>{const q=proj(p);i?x.lineTo(q[0]*dp,q[1]*dp):x.moveTo(q[0]*dp,q[1]*dp)});if(seg.length===1){const q=proj(seg[0]);x.lineTo(q[0]*dp+.1,q[1]*dp)}x.stroke()})};
+  x.lineCap='round';x.lineJoin='round';const g=glow();x.strokeStyle=g;[[16,.07],[11,.12],[7,.2],[3,.4]].forEach(([e,a])=>{x.globalAlpha=a;x.lineWidth=w+e*dp;path()});x.globalAlpha=1;
+  x.globalCompositeOperation='destination-out';x.strokeStyle='#000';[[1,.3],[.88,.5],[.76,.8],[.64,1]].forEach(([k,a])=>{x.globalAlpha=a;x.lineWidth=w*k;path()});x.globalAlpha=1;x.globalCompositeOperation='source-over'}
+window.jvFogDraw2=draw;
+let M=null,raf=0;
+function openFog2(){
+  const T=LSg('jarvisTrk',[]),st=stats();let o=document.getElementById('fog2');
+  if(!o){o=document.createElement('div');o.id='fog2';o.innerHTML='<div id="fgM"></div><canvas id="fgC"></canvas><div id="fgMist"></div><div id="fgTop"><b>FOG OF WAR</b><button class="fgb" id="fgX">CLOSE</button></div><div id="fgBot"><div id="fgRk"><span id="fgR"></span><em id="fgT" style="font-style:normal"></em></div><div class="arb"><i id="fgP"></i></div><div id="fgSt"></div><div id="fgBt"><button class="fgb" id="fgL">LAST DRIVE</button><button class="fgb" id="fgA">ALL</button><button class="fgb" id="fgM2">ME</button></div></div>';document.body.append(o);
+    $('fgX').onclick=()=>{o.classList.remove('open');cancelAnimationFrame(raf);try{M&&M.remove()}catch(e){}M=null;$('fgM').textContent=''}}
+  o.classList.add('open');if(!window.L){$('fgSt').textContent='The map could not load. Check your connection.';return}
+  const segs=T.map(t=>t.pts.map(p=>[p[0],p[1]])).filter(q=>q.length);
+  $('fgR').textContent=st.rank.toUpperCase();$('fgT').textContent=st.tiles+' TILES · '+st.km.toFixed(1)+' KM';$('fgP').style.width=Math.round(st.prog*100)+'%';
+  $('fgSt').textContent=st.trips?(st.next?st.need+(st.need===1?' more tile':' more tiles')+' to reach '+st.next+'. Drive somewhere new.':'Top rank reached. Legend.'):'No drives yet. Record a drive and the fog starts to lift.';
+  try{M&&M.remove()}catch(e){}
+  const m=M=L.map('fgM',{zoomControl:false,attributionControl:true,zoomSnap:.25});m.attributionControl.setPrefix('');
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(m);
+  const home=cfg.homeLoc&&cfg.homeLoc.lat!=null?[cfg.homeLoc.lat,cfg.homeLoc.lon]:[51.5,-0.12];
+  let grow=1;const c=$('fgC');
+  const paint=()=>{const r=c.getBoundingClientRect(),dp=Math.min(devicePixelRatio||1,2);if(!r.width)return;c.width=Math.round(r.width*dp);c.height=Math.round(r.height*dp);const ll=m.getCenter().lat,mpp=156543.03392*Math.cos(ll*Math.PI/180)/Math.pow(2,m.getZoom());
+    draw(c,p=>{const q=m.latLngToContainerPoint([p[0],p[1]]);return[q.x,q.y]},mpp,segs,260,grow)};
+  const req=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(paint)};m.on('move zoom zoomend moveend resize viewreset',req);
+  const fit=pts=>{if(!pts.length){m.setView(home,12);return}let a=90,b=-90,c1=180,d=-180;pts.forEach(p=>{a=Math.min(a,p[0]);b=Math.max(b,p[0]);c1=Math.min(c1,p[1]);d=Math.max(d,p[1])});m.fitBounds([[a,c1],[b,d]],{padding:[70,70],maxZoom:14,animate:false})};
+  const last=segs.length?segs[segs.length-1]:[],all=[].concat(...segs);
+  const go=(pts)=>{m.invalidateSize();fit(pts);req()};
+  go(last.length>1?last:all);setTimeout(()=>{go(last.length>1?last:all);grow=0;const t0=performance.now(),f=n=>{grow=Math.min(1,(n-t0)/1100);grow=1-Math.pow(1-grow,3);paint();if(grow<1)requestAnimationFrame(f)};requestAnimationFrame(f)},320);
+  $('fgL').onclick=()=>go(last.length>1?last:all);$('fgA').onclick=()=>go(all);
+  $('fgM2').onclick=()=>{if(!navigator.geolocation)return;navigator.geolocation.getCurrentPosition(p=>{const ll=[p.coords.latitude,p.coords.longitude];if(m._me)m._me.remove();m._me=L.marker(ll,{icon:L.divIcon({className:'',html:'<div class="fgme"></div>',iconSize:[16,16],iconAnchor:[8,8]})}).addTo(m);m.setView(ll,14);req()},()=>toast('Location not available'),{enableHighAccuracy:true,timeout:8000})};
+  // rank-up celebration
+  try{const prev=+localStorage.jarvisFogRank||0;if(st.ri>prev){localStorage.jarvisFogRank=st.ri;if(prev>0||st.ri>0){setTimeout(()=>{toast('Fog rank: '+st.rank);if(window.jvBurst)jvBurst('gold');if(window.sfx&&sfx.level)sfx.level()},900)}}}catch(e){}
+}
+window.jvFog=openFog2;
+// rebind the Companion button
+const _cu=window.jvCompUI;window.jvCompUI=function(b){_cu.apply(this,arguments);[...b.querySelectorAll('button')].forEach(x=>{if(x.textContent==='FOG OF WAR MAP')x.onclick=openFog2})};
+// ---- ARCADE strip on the main screen
+const IC={fog:'M7 17h10a4 4 0 0 0 0-8 5 5 0 0 0-9.6-1A4.5 4.5 0 0 0 7 17zM8 21h8',bingo:'M4 4h16v16H4zM9.3 4v16M14.7 4v16M4 9.3h16M4 14.7h16',rev:'M3 18l5-6 4 3 5-8 4 5M3 21h18',bad:'M12 3l7.5 4.5v9L12 21l-7.5-4.5v-9zM12 8v5',tro:'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4',det:'M5 19c0-8 14-4 14-12M16 4l3 3-3 3',gho:'M5 21V4M5 4h11l-2 4 2 4H5'};
+const openComp=()=>openDetail('Companion',window.jvCompUI);
+const cards=[
+ ['fog','FOG OF WAR',()=>openFog2(),()=>{const s=stats();return[s.rank,s.tiles+' tiles']}],
+ ['bingo','ROAD BINGO',openComp,()=>{const s=window.jvCompSum?jvCompSum():['--'];return[s[0].replace('Bingo ','')+' today','tap to play']}],
+ ['rev','DRIVE REVEAL',openComp,()=>{const T=LSg('jarvisTrk',[]),t=T[T.length-1];return t?['Zen '+t.zen,Math.round(t.d/1609.34*10)/10+' mi']:['No drives','start one']}],
+ ['bad','BADGES',()=>window.jvBadgeWall&&jvBadgeWall(),()=>{const n=LSg('jarvisBadges',[]).length+Object.keys((LSg('jarvisCmp',{badges:{}}).badges)||{}).length;return[n+' earned','see the wall']}],
+ ['tro','TROPHIES',()=>{const g=$('xGames');g&&g.click()},()=>{const S=LSg('jarvisStreak',{n:0});return['Streak '+(S.n||0)+'d','daily challenge']}],
+ ['det','DETOUR',()=>{openComp();setTimeout(()=>{const b=document.querySelector('#dtB .btn.pri');b&&b.click()},350)},()=>['Surprise me','random scenic stop']],
+ ['gho','GHOST RACE',openComp,()=>['Beat your best','race yourself']]];
+function arcade(){if(document.getElementById('tArc'))return;const host=document.getElementById('hgs')||document.getElementById('tCommute');if(!host)return;
+  const t=document.createElement('div');t.className='arcw';t.id='tArc';t.innerHTML='<div class="ars" id="arS"></div>';host.after(t);
+  const row=$('arS');cards.forEach(c=>{const b=document.createElement('button');b.className='arc';b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+IC[c[0]]+'"/></svg><b>'+c[1]+'</b><small></small>';b.onclick=()=>{try{c[2]()}catch(e){console.error(e)}};c.btn=b.querySelector('small');row.append(b)});paint()}
+function paint(){try{[...document.querySelectorAll('#hub .qt')].forEach(b=>{if(/^companion/i.test(b.textContent))b.style.display='none'});
+  cards.forEach(c=>{try{const v=c[3]();c.btn.textContent=v[0]}catch(e){}})}catch(e){}}
+arcade();setInterval(paint,3000);setTimeout(arcade,1500);
+// ---- voice shortcuts
+const _li=window.localIntent;window.localIntent=function(t){
+  try{const s=t.toLowerCase(),say=m=>{add('u',t);add('j',m);speak(m)};
+    if(/\bfog\b/.test(s)){say('Opening the fog of war.');openFog2();return true}
+    if(/\b(badges?|trophy|trophies)\b/.test(s)){say('Opening your badges.');window.jvBadgeWall&&jvBadgeWall();return true}
+    if(/\bbingo\b/.test(s)){say('Opening road bingo.');openComp();return true}
+    if(/\b(arcade|games?|daily challenge)\b/.test(s)&&!/\bgame of\b/.test(s)){say('Opening the games.');const g=$('xGames');g&&g.click();return true}
+  }catch(e){}
+  return _li.apply(this,arguments)};
+}catch(e){console.error('p22',e)}})();
+
+;(function(){try{
+const LSg=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const BUILD='24';
+const hold=(ms)=>new Promise(r=>setTimeout(r,ms));
+// ---------- weekly report
+function week(){const now=Date.now(),W=7*864e5,T=LSg('jarvisTrips',[]).filter(t=>t.ts>now-W),Z=LSg('jarvisTrk',[]).filter(t=>t.t0>now-W),
+  mi=T.reduce((a,t)=>a+(+t.mi||0),0),min=T.reduce((a,t)=>a+(+t.min||0),0),cost=T.reduce((a,t)=>a+(+t.cost||0),0),co2=T.reduce((a,t)=>a+(+t.co2||0),0),zs=Z.map(t=>t.zen).filter(x=>x!=null),
+  zen=zs.length?Math.round(zs.reduce((a,b)=>a+b,0)/zs.length):null,bestZ=zs.length?Math.max(...zs):null,cm=(LSg('jarvisCmp',{badges:{}}).badges)||{},nb=Object.values(cm).filter(ts=>ts>now-W).length;
+  let tiles=0;try{const st=window.jvFogStats();tiles=st.tiles}catch(e){}
+  return{n:T.length,mi,min,cost,co2,zen,bestZ,nb,tiles,streak:(LSg('jarvisStreak',{n:0}).n)||0}}
+function spoken(w){if(!w.n)return`A quiet week, ${title()}. No drives logged.`;const h=Math.floor(w.min/60),m=Math.round(w.min%60);
+  const t=(h?h+(h===1?' hour':' hours')+' ':'')+m+' minutes';
+  return`This week, ${title()}: ${w.n} drive${w.n===1?'':'s'}, ${Math.round(w.mi)} miles, ${t} behind the wheel`+(w.cost?`, about ${Math.round(w.cost)} pounds in fuel`:'')+(w.zen!=null?`. Average Traffic Zen ${w.zen}`:'')+(w.zen>=85?'. Rather civilised.':'.')}
+function weekUI(b){b.textContent='';const w=week(),L=el('div','gd');b.append(L);
+  L.append(el('h4',null,'LAST 7 DAYS'));const g=el('div','wk');[['DRIVES',w.n],['MILES',Math.round(w.mi)],['TIME',Math.floor(w.min/60)+'h '+Math.round(w.min%60)+'m'],['FUEL','£'+w.cost.toFixed(2)],['AVG ZEN',w.zen==null?'--':w.zen],['BEST ZEN',w.bestZ==null?'--':w.bestZ],['CO₂',w.co2.toFixed(1)+' kg'],['STREAK',w.streak+' d']].forEach(([k,v])=>{const d=el('div');d.append(el('b',null,v),el('span',null,k));g.append(d)});L.append(g);
+  const edi=Math.min(100,Math.round(w.mi/400*100));L.append(el('p',null,w.n?'You covered '+Math.round(w.mi)+' miles: that is '+edi+'% of the way from London to Edinburgh.':'No drives this week yet.'));
+  if(w.nb)L.append(el('p',null,w.nb+' new badge'+(w.nb===1?'':'s')+' unlocked.'));
+  const sp=el('button','btn pri xbtn','READ IT TO ME');sp.onclick=()=>speak(spoken(w));L.append(sp)}
+window.jvWeek=()=>openDetail('This week',weekUI);
+// ---------- guide + system check
+const PH=['Brief me','Take me to the gym','Remind me in 30 minutes','How much fuel do I have left','Walk me back to my car','Open the fog','Show my badges','Weekly report','Parked for two hours'];
+async function chk(){const R=[],add=(n,st,d)=>R.push([n,st,d]);
+  add('Home Screen app',(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'ok':'w',(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'installed':'open from Home Screen for alerts');
+  try{const p=await navigator.permissions.query({name:'geolocation'});add('Location',p.state==='granted'?'ok':p.state==='denied'?'bad':'w',p.state)}catch(e){add('Location','w','unknown')}
+  add('Notifications',!('Notification' in window)?'bad':Notification.permission==='granted'?'ok':Notification.permission==='denied'?'bad':'w',!('Notification' in window)?'unsupported':Notification.permission);
+  const mo=await new Promise(r=>{let g=0;const f=e=>{if(e.acceleration&&e.acceleration.x!=null)g=1};addEventListener('devicemotion',f);setTimeout(()=>{removeEventListener('devicemotion',f);r(g)},1200)});
+  add('Motion sensors',mo?'ok':'w',mo?'working':(typeof DeviceMotionEvent!=='undefined'&&DeviceMotionEvent.requestPermission?'start a drive to allow':'no data'));
+  try{const ps=await navigator.storage.persisted();add('Protected storage',ps?'ok':'w',ps?'persistent':'may be cleared if unused');}catch(e){add('Protected storage','w','unknown')}
+  try{const e=await navigator.storage.estimate();add('Data stored','ok',(e.usage/1048576).toFixed(1)+' MB')}catch(e){}
+  add('Voice recognition',(window.SpeechRecognition||window.webkitSpeechRecognition)?'ok':'bad',(window.SpeechRecognition||window.webkitSpeechRecognition)?'available':'not supported');
+  const w=getWorker();if(!w)add('Worker','bad','not set');else{try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000),r=await fetch(w+'/health',{signal:c.signal});clearTimeout(t);const j=await r.json();add('Worker',r.ok?'ok':'bad','v'+(j.v||'?')+(j.tomtom===false?' · no TomTom key':''));
+      if(cfg.vox&&cfg.vox.engine==='eleven'){const v=await fetch(w+'/voices').then(x=>x.status).catch(()=>0);add('ElevenLabs',v===200?'ok':'bad',v===200?'voices reachable':'error '+(v||'offline'))}}catch(e){add('Worker','bad','not reachable')}}
+  return R}
+function guideUI(b){b.textContent='';const L=el('div','gd');b.append(L);try{localStorage.jarvisSeen=BUILD;document.querySelectorAll('.newdot').forEach(x=>x.remove())}catch(e){}
+  L.append(el('h4',null,'WHAT\'S NEW'));L.append(el('p',null,'An Arcade strip on the home screen with Fog of War ranks, Road Bingo, Drive Reveal, badges and a weekly report. Voice navigation, reminders and fuel range. Siri and CarPlay shortcuts. Sound pack and HUD themes that unlock as you level up.'));
+  L.append(el('h4',null,'TRY SAYING (TAP TO RUN)'));const ph=el('div','phr');PH.forEach(t=>{const x=el('button',null,t);x.onclick=()=>{document.getElementById('dsheet').classList.remove('open');ask(t)};ph.append(x)});L.append(ph);
+  L.append(el('h4',null,'GAMES'));L.append(el('p',null,'Drive to earn XP, level up, clear the fog, tick off bingo, collect badges and beat your ghost. Everything lives on the Arcade strip below your level bar.'));
+  L.append(el('h4',null,'SIRI AND CARPLAY'));L.append(el('p',null,'In Settings, open Siri and CarPlay automation for ready-made links. Add one to a Shortcuts automation that runs when your phone connects to the car.'));
+  L.append(el('h4',null,'SYSTEM CHECK'));const box=el('div');L.append(box);box.append(el('p',null,'Checking...'));
+  chk().then(R=>{box.textContent='';R.forEach(([n,st,d])=>{const r=el('div','sc');const i=el('i',st);r.append(i,el('span',null,n),el('small',null,d));box.append(r)})})}
+window.jvGuide=()=>openDetail('Guide & system check',guideUI);
+// ---------- arcade cards + settings + voice
+const arc=document.getElementById('arS');
+function addCards(){const row=document.getElementById('arS');if(!row||row.dataset.p23)return;row.dataset.p23=1;
+  const mk=(lab,path,small,fn,dot)=>{const b=el('button','arc');b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+path+'"/></svg><b>'+lab+'</b><small>'+small+'</small>';if(dot)b.append(el('span','newdot'));b.onclick=fn;row.append(b)};
+  mk('THIS WEEK','M4 5h16v15H4zM4 10h16M9 3v4M15 3v4','report',()=>jvWeek());mk('GUIDE','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01','help & tips',()=>jvGuide(),localStorage.jarvisSeen!==BUILD)}
+setInterval(addCards,1500);addCards();
+const sc=document.getElementById('sCr');if(sc){const gb=el('button','pill','Guide & system check');gb.onclick=()=>{try{document.getElementById('sheet').classList.remove('open')}catch(e){}setTimeout(jvGuide,200)};sc.parentNode.insertBefore(gb,sc)}
+const _li=window.localIntent;window.localIntent=function(t){
+  try{const s=t.toLowerCase(),say=m=>{add('u',t);add('j',m);speak(m)};
+    if(/\b(weekly|this week'?s?|week)\b.*\b(report|summary|stats)\b|\bweekly report\b|\bhow was my week\b/.test(s)){const w=week();add('u',t);add('j',spoken(w));speak(spoken(w));return true}
+    if(/\b(system check|diagnostics?|what can you do|help me|user guide)\b|^help$/.test(s)){say('Opening the guide.');window.jvGuide();return true}
+  }catch(e){}
+  return _li.apply(this,arguments)};
+// Sunday nudge + new-build nudge
+setTimeout(()=>{try{const d=new Date(),k=d.toISOString().slice(0,10);if(d.getDay()===0&&localStorage.jarvisWk!==k&&week().n>0){localStorage.jarvisWk=k;toast('Your weekly report is ready (Arcade, This week)')}
+  else if(localStorage.jarvisSeen!==BUILD)toast('New: tap Guide on the Arcade strip')}catch(e){}},6000);
+}catch(e){console.error('p23',e)}})();
 </script>
 </body>
 </html>
