@@ -1143,6 +1143,8 @@ body.nvon #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96
 #nvBot .nvb{width:50px;height:50px}#nvBot{gap:10px;padding-left:20px}
 #nvEt{gap:16px}#nvEt div{white-space:nowrap}#nvEt div b{font-size:1.55rem}
 
+#nvKn .trk{stroke:rgba(255,255,255,.16)}#nv.day #nvKn .trk{stroke:rgba(10,20,40,.12)}
+
 </style>
 </head>
 <body>
@@ -4448,12 +4450,13 @@ function setD(m){const t=fmtD(m).split(' '),d=$n('nvD');d.textContent=t[0]+' ';c
 function setS(nx){const s=$n('nvS');s.textContent='';if(/^ARRIVE/.test(nx.m)){s.textContent=N.dest.name;return}const rn=nx.r&&nx.r[0],bd=(t,c)=>{const e=document.createElement('em');e.className='nvsh'+(c?' '+c:'');e.textContent=t;s.append(e)};if(nx.x)bd('Exit '+nx.x,'ex');if(rn&&!nx.g)bd(rn);s.append(document.createTextNode(nx.g||nx.s||(rn?'':capital(phrase(nx)))))}
 const thenBit=nx=>{const n2=N.next2;return n2&&n2.o-nx.o<160&&!/^ARRIVE|WAYPOINT/.test(n2.m)?', then '+phrase(n2):''};
 const MAN_RE=/TURN|ROUNDABOUT|KEEP|BEAR|EXIT|LEAVE|SWITCH|MERGE|SHARP|UTURN|FORK/;
-function arrows(){const R=N.R,m=N.map;if(!R||!m||!N.styleOk)return;const list=(N.man||[]).filter(x=>x.o>N.along+4&&x.o-N.along<1600&&MAN_RE.test(x.m||'')&&!/ARRIVE|WAYPOINT/.test(x.m)).slice(0,3),key=list.map(x=>x.o).join(',');if(key===N.arK)return;N.arK=key;
- const Ls=[],Hs=[],kx=Math.cos(at(N.along)[0]*Math.PI/180);
- list.forEach((x,i)=>{const idx=R.steps.indexOf(x),nx=R.steps[idx+1],rb=/ROUNDABOUT/.test(x.m),len=rb?clamp(((nx&&nx.o)||x.o+70)-x.o,35,100):24,s0=Math.max(0,x.o-38),e0=Math.min(R.m,x.o+len),co=[];
+function zw(a,b,c,d,z){const s=[[10,a],[14,b],[17,c],[19,d]];z=clamp(z,10,19);for(let i=0;i<3;i++){if(z<=s[i+1][0]){const t=(Math.pow(1.5,z-s[i][0])-1)/(Math.pow(1.5,s[i+1][0]-s[i][0])-1);return s[i][1]+(s[i+1][1]-s[i][1])*t}}return d}
+function arrows(){const R=N.R,m=N.map;if(!R||!m||!N.styleOk)return;const list=(N.man||[]).filter(x=>x.o>N.along+4&&x.o-N.along<1600&&MAN_RE.test(x.m||'')&&!/ARRIVE|WAYPOINT/.test(x.m)).slice(0,3),zz=(m.getZoom?m.getZoom():17),key=list.map(x=>x.o).join(',')+'|'+(Math.round(zz*3)/3);if(key===N.arK)return;N.arK=key;
+ const Ls=[],Hs=[],kx=Math.cos(at(N.along)[0]*Math.PI/180),mpp=78271.5*kx/Math.pow(2,zz),sw=zw(3,6,12,20,zz),hw=sw*1.35*mpp,hl=sw*2.2*mpp;
+ list.forEach((x,i)=>{const idx=R.steps.indexOf(x),nx=R.steps[idx+1],rb=/ROUNDABOUT/.test(x.m),len=rb?clamp(((nx&&nx.o)||x.o+70)-x.o,35,100):14,s0=Math.max(0,x.o-22),e0=Math.min(R.m,x.o+len),co=[];
   for(let d=s0;d<e0;d+=3){const p=at(d);co.push([p[1],p[0]])}const pe=at(e0);co.push([pe[1],pe[0]]);Ls.push({type:'Feature',properties:{k:i},geometry:{type:'LineString',coordinates:co}});
   const a=at(Math.max(0,e0-6)),b=pe,dx=(b[1]-a[1])*kx*111320,dy=(b[0]-a[0])*110540,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,P=(f,s)=>[b[1]+(ux*f-uy*s)/(111320*kx),b[0]+(uy*f+ux*s)/110540];
-  Hs.push({type:'Feature',properties:{k:i},geometry:{type:'Polygon',coordinates:[[P(-1,9),P(17,0),P(-1,-9),P(-1,9)]]}})});
+  Hs.push({type:'Feature',properties:{k:i},geometry:{type:'Polygon',coordinates:[[P(0,hw),P(hl,0),P(0,-hw),P(0,hw)]]}})});
  N.arL=FC(Ls);N.arH=FC(Hs);try{m.getSource('nvar').setData(N.arL);m.getSource('nvah').setData(N.arH)}catch(e){}}
 function paintX(R,nx){const t=$n('nvTop');if(t)t.classList.toggle('near',!!nx&&N.nextD<150);arrows();
  if(!R.sg&&N.segs)R.sg='linear-gradient(90deg,'+N.segs.map(s=>{const a=(s[0]/R.m*100).toFixed(2),b=(s[1]/R.m*100).toFixed(2);return s[2]+' '+a+'%,'+s[2]+' '+b+'%'}).join(',')+')';
