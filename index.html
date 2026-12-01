@@ -1166,6 +1166,16 @@ body.nvon #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96
 
 .nvrbx{width:34px;height:34px;border-radius:50%;background:var(--glow);color:#04121c;font:700 1rem var(--mono);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45)}
 
+#nvCar svg{width:calc(84px*var(--cs,1));height:calc(84px*var(--cs,1))}
+#nvCar img{width:calc(84px*var(--cs,1));height:calc(84px*var(--cs,1));object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.55));position:relative;z-index:1}
+.nvme img{width:30px;height:30px;object-fit:contain}
+.nvng:before,.nvng:after{display:none!important}
+#nvSh .cpv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px}
+#nvSh .cpv svg,#nvSh .cpv img{width:38px;height:38px;object-fit:contain}
+#nvSh .cpv small{font-size:.62rem}
+#nvSh .cdot{width:32px;height:32px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--line)}
+#nvSh .cdot.on{border-color:#fff}
+
 </style>
 </head>
 <body>
@@ -1309,7 +1319,7 @@ body.nvon #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96
     <div class="toggles" style="margin-top:12px"><button class="pill" id="sTest">Test voice</button><button class="pill on" id="sSave">Save credits: ON</button><button class="pill" id="sWarm">Pre-load trip phrases</button></div><div class="sub" id="sCr" style="margin-top:6px;font-size:.7rem"></div>
     </details>
     <details class="dd"><summary>Backup and privacy</summary>
-    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 40</div>
+    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 41</div>
     <textarea id="bkText" class="bk" placeholder="Paste a backup here, then tap Apply" hidden></textarea>
     <button class="pill" id="bkApply" hidden style="margin-top:8px">Apply backup</button>
     <div class="note">A backup is plain text holding your places, preferences and history. Keep it private. Safari can clear a website's saved data if it is not used for a while, so add this app to your Home Screen.</div>
@@ -4275,7 +4285,7 @@ const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Europe/London
 const spoken=m=>{const yd=m*1.0936;if(yd<1000)return Math.max(50,Math.round(yd/50)*50)+' yards';const mi=Math.round(m/1609.34*2)/2;return mi===1?'a mile':mi===.5?'half a mile':mi+' miles'};
 const N={on:false,map:null,R:null,routes:[],si:0,along:0,said:{},via:[],follow:true,bear:null,spd:null,cams:[],camList:[],mk:{},poi:[],tr:{}};
 window.__nav=N;
-const BUILD='Build 40';
+const BUILD='Build 41';
 const DBG=(()=>{try{return JSON.parse(localStorage.jarvisDbg||'[]')}catch(e){return[]}})();
 function dbg(k,m){try{DBG.push({t:Date.now(),k,m:String(m).slice(0,160)});if(DBG.length>200)DBG.splice(0,DBG.length-200);if(!dbg.w)dbg.w=setTimeout(()=>{dbg.w=0;try{localStorage.setItem('jarvisDbg',JSON.stringify(DBG))}catch(e){}},1500)}catch(e){}}
 window.__dbg=dbg;N.dbgt=()=>dbgText();
@@ -4366,7 +4376,7 @@ function mount(la,lo){const m=new maplibregl.Map({container:'nvMap',style:styleF
  N.map=m;N.styleOk=false;m.on('style.load',()=>{N.styleOk=true;addAll()});N.vis=null;N.sa=null;N.lt=0;if(!N.raf)N.raf=requestAnimationFrame(loop);setTimeout(()=>{if(N.on&&N.map===m&&!N.styleOk){try{m.setStyle(fallbackStyle())}catch(e){}}},7000);
  m.on('error',e=>dbg('map',(e&&e.error&&e.error.message)||'map error'));if(m.getCanvasContainer){const cv=m.getCanvasContainer();let t0=0,sx=0,sy=0;const cl=()=>clearTimeout(t0);cv.addEventListener('touchstart',e=>{cl();if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=setTimeout(()=>{const r=cv.getBoundingClientRect(),ll=m.unproject([sx-r.left,sy-r.top]);lpAsk(ll)},650)},{passive:true});cv.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&Math.hypot(t.clientX-sx,t.clientY-sy)>10)cl()},{passive:true});cv.addEventListener('touchend',cl);cv.addEventListener('touchcancel',cl)}
  const free=()=>{N.follow=false;N.freeAt=Date.now();btns()};['dragstart','pitchstart'].forEach(ev=>m.on(ev,e=>{if(e&&e.originalEvent)free()}));try{m.touchZoomRotate.disableRotation()}catch(e){}m.on('zoomstart',e=>{if(e&&e.originalEvent)N.zg=1});m.on('zoomend',()=>{if(N.zg){N.zg=0;if(N.follow&&N.vis){N.zo=clamp(m.getZoom()-N.vis.z,-3,2.5);N.vis.zo=N.zo}}});
- const me=h('div','nvme','<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l7 17-7-4-7 4z"/></svg>');N.mk.me=new maplibregl.Marker({element:me,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat([lo,la]).addTo(m);N.me=me;
+ const me=h('div','nvme','<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l7 17-7-4-7 4z"/></svg>');N.mk.me=new maplibregl.Marker({element:me,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat([lo,la]).addTo(m);N.me=me;applyCar();
  const de=h('div','nvdest','<span></span><i></i>');de.firstChild.textContent=N.dest.name;N.mk.dest=new maplibregl.Marker({element:de,anchor:'bottom'}).setLngLat([N.dest.lon,N.dest.lat]).addTo(m)}
 function cam(){const m=N.map,v=N.vis;if(!m||!v||!N.follow)return;N.easeUntil=Date.now()+650;try{m.easeTo({center:[v.lo,v.la],bearing:v.b,zoom:clamp(v.z+(v.zo||0),12,19.5),pitch:v.pt==null?58:v.pt,padding:{top:270,bottom:150,left:0,right:0},duration:600})}catch(e){}}
 function overview(){const m=N.map;if(!m||!N.R)return;N.follow=false;const b=new maplibregl.LngLatBounds();N.R.geom.forEach(p=>b.extend([p[1],p[0]]));if(N.disp)b.extend([N.disp.lo,N.disp.la]);try{m.fitBounds(b,{padding:{top:170,bottom:170,left:50,right:70},pitch:0,bearing:0,duration:700})}catch(e){}btns()}
@@ -4523,7 +4533,7 @@ function build(){if($n('nv'))return;const o=h('div');o.id='nv';
  document.body.append(o);$n('nvMo').innerHTML=IC.mo;$n('nvMn').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';$n('nvMn').onclick=()=>minimise(true);$n('nvZi').onclick=()=>zoomBy(.7);$n('nvZo').onclick=()=>zoomBy(-.7);$n('nvTd').onclick=()=>{setP({flat:!P().flat});N.tp=P().flat?0:60;btns();if(N.follow)cam()};$n('nvX').innerHTML=IC.x;
  $n('nvOv').onclick=()=>N.follow?overview():recenter();$n('nvSd').onclick=()=>{setP({mute:!P().mute});btns()};
  $n('nvMo').onclick=$n('nvEt').onclick=()=>sheet(true);$n('nvX').onclick=()=>{try{stopTrip()}catch(e){close()}};
- const car=h('div','', '<svg viewBox="0 0 48 48"><defs><linearGradient id="nvcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fdcff"/></linearGradient></defs><path d="M24 3L41 43 24 34 7 43z" fill="url(#nvcg)" stroke="#0b2236" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12L33 36 24 31z" fill="rgba(2,132,199,.35)"/></svg>');car.id='nvCar';o.append(car);addEventListener('resize',layCar);o.addEventListener('pointerdown',()=>{N.touch=Date.now();idleCtl()},true);
+ const car=h('div','', '<svg viewBox="0 0 48 48"><defs><linearGradient id="nvcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#9fdcff"/></linearGradient></defs><path d="M24 3L41 43 24 34 7 43z" fill="url(#nvcg)" stroke="#0b2236" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 12L33 36 24 31z" fill="rgba(2,132,199,.35)"/></svg>');car.id='nvCar';o.append(car);applyCar();addEventListener('resize',layCar);o.addEventListener('pointerdown',()=>{N.touch=Date.now();idleCtl()},true);
  $n('nvMap').addEventListener('click',()=>{sheet(false);$n('nvRq').classList.remove('on')});
  $n('nvRp').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/></svg>';
  [['Police','police'],['Hazard','hazard'],['Crash','crash'],['Pothole','pothole']].forEach(([l,k])=>{const b=h('button','',l);b.onclick=()=>{report(k);$n('nvRq').classList.remove('on')};$n('nvRq').append(b)});
@@ -4548,6 +4558,17 @@ async function holCheck(){try{const k=new Date().toDateString();let c=LSg('jarvi
  N.hol=c.today||null;if(c.today&&N.on)chip(c.today+' \u00b7 traffic may differ from usual',null,null,6000)}catch(e){}}
 async function crimeNote(){try{const d=await post('/free/crime',{lat:N.dest.lat,lon:N.dest.lon});const a=$n('nvArr');if(!N.arrived||!a||!d||d.none||d.error||!d.n)return;const p=h('p','','');p.textContent='Nearby last month: '+d.n+' reported crimes'+(d.veh?', '+d.veh+' vehicle-related':'');p.style.cssText='font-size:.8rem;color:var(--dim)';const b=a.querySelector('.bt');if(b)a.insertBefore(p,b);else a.append(p);if(d.veh>=8)say('Vehicle crime is a little higher around here. Worth locking up and taking valuables.')}catch(e){}}
 function zoomBy(d){if(!N.map)return;if(N.follow)N.zo=clamp((N.zo||0)+d,-3,2.5);else{try{N.map.easeTo({zoom:clamp(N.map.getZoom()+d,10,20),duration:300})}catch(e){}}}
+const CAR_COL=['#9fdcff','#ffffff','#fbbf24','#34d399','#f87171','#a78bfa','#f472b6','#94a3b8'];
+function mixW(c,t){const n=parseInt(c.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=x=>Math.round(x+(255-x)*t);return 'rgb('+f(r)+','+f(g)+','+f(b)+')'}
+function carSvg(s,c){c=c||'#9fdcff';const id='cg'+Math.random().toString(36).slice(2,6),f='url(#'+id+')',st=' stroke="#0b2236" stroke-width="2.6" stroke-linejoin="round"',dk='rgba(10,25,40,.72)';
+ const D={arrow:'<path d="M24 3L41 43 24 34 7 43z" fill="'+f+'"'+st+'/><path d="M24 12L33 36 24 31z" fill="rgba(0,0,0,.2)"/>',
+  dart:'<path d="M24 2L36 45 24 38 12 45z" fill="'+f+'"'+st+'/><path d="M24 10L29 36 24 33z" fill="rgba(0,0,0,.2)"/>',
+  chev:'<path d="M24 5L44 41 24 29 4 41z" fill="'+f+'"'+st+'/>',
+  car:'<path d="M9 13h4v10H9zM35 13h4v10h-4zM9 29h4v11H9zM35 29h4v11h-4z" fill="#0b2236"/><path d="M24 2c-8 0-12 6-12 14v23c0 5 4 7 12 7s12-2 12-7V16c0-8-4-14-12-14z" fill="'+f+'"'+st+'/><path d="M16 17c0-3 3-6 8-6s8 3 8 6l-2 7H18z" fill="'+dk+'"/><path d="M17 36h14l1 4H16z" fill="'+dk+'"/><path d="M13 12l-1 4M35 12l1 4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+  orb:'<circle cx="24" cy="24" r="20" fill="'+f+'"'+st+'/><path d="M24 10L33 36 24 31 15 36z" fill="#fff" stroke="#0b2236" stroke-width="2" stroke-linejoin="round"/>'};
+ return '<svg viewBox="0 0 48 48"><defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+mixW(c,.6)+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient></defs>'+(D[s]||D.arrow)+'</svg>'}
+function applyCar(){const p=P(),im=p.carImg&&p.carS==='img'?'<img alt="" src="'+p.carImg+'">':carSvg(p.carS||'arrow',p.carC);[$n('nvCar'),N.me].forEach(e=>{if(!e)return;e.innerHTML=im;e.classList.toggle('nvng',!p.carG);e.style.setProperty('--cs',p.carZ||1)})}
+function pickCarImg(cb){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,192/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);try{setP({carImg:cv.toDataURL('image/png'),carS:'img'});applyCar();cb&&cb()}catch(e){try{toast('Image too large')}catch(e2){}}};im.onerror=()=>{try{toast('Could not read that image')}catch(e){}};im.src=r.result};r.readAsDataURL(f)};i.click()}
 function layCar(){const o=$n('nv'),c=$n('nvCar');if(o&&c)c.style.top=((270+o.clientHeight-150)/2-42)+'px'}
 function btns(){const m=!!P().mute;$n('nvSd').innerHTML=m?IC.sdx:IC.sd;$n('nvSd').classList.toggle('off',m);$n('nvOv').innerHTML=IC.ov;$n('nvOv').classList.toggle('on',N.follow);const td=$n('nvTd');td.textContent=P().flat?'2D':'3D';td.classList.toggle('on',!P().flat)}
 async function open(){if(N.on||typeof trip==='undefined'||!trip||!trip.r||!trip.r.b)return;if(!getWorker())return;const t=trip;build();btns();
@@ -4572,6 +4593,11 @@ function fill(s){s.innerHTML='<i></i>';const sec=t=>s.append(h('h6','',t));
  sec('Avoid');const av=h('div','row'),A=P().avoid||[];[['Tolls','tollRoads'],['Motorways','motorways'],['Ferries','ferries']].forEach(([l,k])=>rc(av,l,A.includes(k),()=>{const a=(P().avoid||[]).filter(x=>x!==k);if(!A.includes(k))a.push(k);setP({avoid:a});fill(s);reroute('avoid')}));s.append(av);
  sec('Report');const rp=h('div','row');[['Police','police'],['Hazard','hazard'],['Pothole','pothole'],['Crash','crash'],['Closed','closed']].forEach(([l,k])=>rc(rp,l,false,()=>{report(k);sheet(false)}));s.append(rp);
  sec('Voice');const vb=h('div','row'),vv=P().verb||'full';[['Full','full'],['Less chatty','less'],['Turns only','turns']].forEach(([l,k])=>rc(vb,l,vv===k,()=>{setP({verb:k});fill(s)}));s.append(vb);
+ sec('Your marker');{const ST=[['arrow','Arrow'],['dart','Dart'],['chev','Chevron'],['car','Car'],['orb','Orb']],cs=P().carS||'arrow',r1=h('div','row');
+  ST.forEach(([k,l])=>{const b=h('button','rc cpv'+(cs===k?' on':''),carSvg(k,P().carC)+'<small>'+l+'</small>');b.onclick=()=>{setP({carS:k});applyCar();fill(s)};r1.append(b)});
+  if(P().carImg){const b=h('button','rc cpv'+(cs==='img'?' on':''),'<img alt="" src="'+P().carImg+'"><small>Mine</small>');b.onclick=()=>{setP({carS:'img'});applyCar();fill(s)};r1.append(b)}
+  s.append(r1);const r2=h('div','row');CAR_COL.forEach(c=>{const b=h('button','cdot'+((P().carC||'#9fdcff')===c?' on':''));b.style.background=c;b.onclick=()=>{setP({carC:c,carS:cs==='img'?'arrow':cs});applyCar();fill(s)};r2.append(b)});s.append(r2);
+  const r3=h('div','row');[['Small',.75],['Medium',1],['Large',1.3]].forEach(([l,z])=>rc(r3,l,(P().carZ||1)===z,()=>{setP({carZ:z});applyCar();fill(s)}));rc(r3,'Glow',!!P().carG,()=>{setP({carG:!P().carG});applyCar();fill(s)});rc(r3,'Choose image',false,()=>pickCarImg(()=>fill(s)));if(P().carImg)rc(r3,'Remove image',false,()=>{setP({carImg:null,carS:'arrow'});applyCar();fill(s)});s.append(r3)}
  sec('Preview');const sm=h('div','row');rc(sm,'Simulate drive',!!N.sim,()=>{simulate(1);sheet(false)});rc(sm,'Fast \u00d74',false,()=>{simulate(4);sheet(false)});if(N.sim)rc(sm,'Stop',false,()=>{stopSim();fill(s)});s.append(sm);
  sec('Recent drives');{const a=(()=>{try{return JSON.parse(localStorage.jarvisDrives||'[]')}catch(e){return[]}})().slice(-5).reverse();if(!a.length)s.append(h('div','li','<span>No drives yet</span>'));a.forEach(r=>{const l=h('div','li','<span></span><em></em>');l.firstChild.textContent=r.to;l.lastChild.textContent=new Date(r.d).toLocaleDateString('en-GB',{weekday:'short'})+' '+r.mi+' mi \u00b7 '+r.min+' min \u00b7 top '+r.max;s.append(l)})}
  {const rw=h('div','row');rc(rw,'Export drives (CSV)',false,exportDrives);s.append(rw)}
