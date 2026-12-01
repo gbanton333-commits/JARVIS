@@ -1164,6 +1164,8 @@ body.nvon #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96
 #nv.day #nvMo{background:rgba(10,20,40,.06)}
 #nv #nvX{background:linear-gradient(160deg,#f0494c,#d62f36);border:0;box-shadow:0 8px 18px rgba(214,47,54,.35)}
 
+.nvrbx{width:34px;height:34px;border-radius:50%;background:var(--glow);color:#04121c;font:700 1rem var(--mono);display:flex;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.45)}
+
 </style>
 </head>
 <body>
@@ -1307,7 +1309,7 @@ body.nvon #toast{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 96
     <div class="toggles" style="margin-top:12px"><button class="pill" id="sTest">Test voice</button><button class="pill on" id="sSave">Save credits: ON</button><button class="pill" id="sWarm">Pre-load trip phrases</button></div><div class="sub" id="sCr" style="margin-top:6px;font-size:.7rem"></div>
     </details>
     <details class="dd"><summary>Backup and privacy</summary>
-    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 38</div>
+    <div class="toggles"><button class="pill" id="bkCopy">Export Config (JSON)</button><button class="pill" id="bkRestore">Import Config (JSON)</button><button class="pill" id="bkClear">Clear data</button></div><div style="font:.7rem var(--mono);color:var(--dim);margin-top:6px">Build 40</div>
     <textarea id="bkText" class="bk" placeholder="Paste a backup here, then tap Apply" hidden></textarea>
     <button class="pill" id="bkApply" hidden style="margin-top:8px">Apply backup</button>
     <div class="note">A backup is plain text holding your places, preferences and history. Keep it private. Safari can clear a website's saved data if it is not used for a while, so add this app to your Home Screen.</div>
@@ -4273,7 +4275,7 @@ const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Europe/London
 const spoken=m=>{const yd=m*1.0936;if(yd<1000)return Math.max(50,Math.round(yd/50)*50)+' yards';const mi=Math.round(m/1609.34*2)/2;return mi===1?'a mile':mi===.5?'half a mile':mi+' miles'};
 const N={on:false,map:null,R:null,routes:[],si:0,along:0,said:{},via:[],follow:true,bear:null,spd:null,cams:[],camList:[],mk:{},poi:[],tr:{}};
 window.__nav=N;
-const BUILD='Build 38';
+const BUILD='Build 40';
 const DBG=(()=>{try{return JSON.parse(localStorage.jarvisDbg||'[]')}catch(e){return[]}})();
 function dbg(k,m){try{DBG.push({t:Date.now(),k,m:String(m).slice(0,160)});if(DBG.length>200)DBG.splice(0,DBG.length-200);if(!dbg.w)dbg.w=setTimeout(()=>{dbg.w=0;try{localStorage.setItem('jarvisDbg',JSON.stringify(DBG))}catch(e){}},1500)}catch(e){}}
 window.__dbg=dbg;N.dbgt=()=>dbgText();
@@ -4354,15 +4356,16 @@ function addAll(){const m=N.map;if(!m)return;add3D();
  e('nvx',N.fx||FC([]));e('nva',FC(N.alts||[]));e('nvr',N.fc||FC([]));e('nvar',N.arL||FC([]));e('nvah',N.arH||FC([]));
  const ln={'line-cap':'round','line-join':'round'};
  L({id:'nva',type:'line',source:'nva',layout:ln,paint:{'line-color':'#8294AB','line-width':Z(3,5,9,16),'line-opacity':.6}});
- L({id:'nvg',type:'line',source:'nvr',layout:ln,paint:{'line-gradient':gradExpr(N.pr||0),'line-width':Z(12,22,44,70),'line-blur':10,'line-opacity':.32}});
- L({id:'nvc',type:'line',source:'nvr',layout:ln,paint:{'line-color':day?'#ffffff':'#05070A','line-width':Z(7,13,26,42)}});
+ L({id:'nvg',type:'line',source:'nvr',layout:ln,paint:{'line-gradient':gradExpr(N.pr||0),'line-width':Z(10,18,36,56),'line-blur':10,'line-opacity':.16}});
+ L({id:'nvc',type:'line',source:'nvr',layout:ln,paint:{'line-color':day?'#ffffff':'rgba(6,10,18,.72)','line-width':Z(6.5,11.5,21.5,35)}});
  L({id:'nvl',type:'line',source:'nvr',layout:ln,paint:{'line-gradient':gradExpr(N.pr||0),'line-width':Z(5,9,18,30)}});
- {const op=['case',['==',['get','k'],0],1,.5];L({id:'nvak',type:'line',source:'nvar',layout:ln,paint:{'line-color':'#0b2236','line-width':Z(5,9,19,31),'line-opacity':op}});L({id:'nvaw',type:'line',source:'nvar',layout:ln,paint:{'line-color':'#ffffff','line-width':Z(3,6,12,20),'line-opacity':op}});L({id:'nvahf',type:'fill',source:'nvah',paint:{'fill-color':'#ffffff','fill-opacity':op}});L({id:'nvahl',type:'line',source:'nvah',layout:ln,paint:{'line-color':'#0b2236','line-width':Z(2,3,5,8),'line-opacity':op}})}
+ {const op=['case',['==',['get','k'],0],1,.5];L({id:'nvak',type:'line',source:'nvar',layout:ln,paint:{'line-color':'#0b2236','line-width':Z(4.5,7.5,12.5,20),'line-opacity':op}});L({id:'nvaw',type:'line',source:'nvar',layout:ln,paint:{'line-color':'#ffffff','line-width':Z(2.5,4.5,8.5,14),'line-opacity':op}});L({id:'nvahf',type:'fill',source:'nvah',paint:{'fill-color':'#ffffff','fill-opacity':op}});L({id:'nvahl',type:'line',source:'nvah',layout:ln,paint:{'line-color':'#0b2236','line-width':Z(1.5,2.5,3.5,5),'line-opacity':op}})}
  L({id:'nvx',type:'circle',source:'nvx',paint:{'circle-radius':4,'circle-color':['match',['get','k'],'bump','#F59E0B','school','#38BDF8','#8294AB'],'circle-stroke-width':1.5,'circle-stroke-color':day?'#ffffff':'#05070A'}});
  }catch(e){console.error('nav layers',e)}}
 function mount(la,lo){const m=new maplibregl.Map({container:'nvMap',style:styleFor(N.day),center:[lo,la],zoom:15,attributionControl:false,interactive:true,fadeDuration:0,pixelRatio:Math.min(window.devicePixelRatio||1,2)});
  N.map=m;N.styleOk=false;m.on('style.load',()=>{N.styleOk=true;addAll()});N.vis=null;N.sa=null;N.lt=0;if(!N.raf)N.raf=requestAnimationFrame(loop);setTimeout(()=>{if(N.on&&N.map===m&&!N.styleOk){try{m.setStyle(fallbackStyle())}catch(e){}}},7000);
- m.on('error',e=>dbg('map',(e&&e.error&&e.error.message)||'map error'));const free=()=>{N.follow=false;N.freeAt=Date.now();btns()};['dragstart','pitchstart'].forEach(ev=>m.on(ev,e=>{if(e&&e.originalEvent)free()}));try{m.touchZoomRotate.disableRotation()}catch(e){}m.on('zoomstart',e=>{if(e&&e.originalEvent)N.zg=1});m.on('zoomend',()=>{if(N.zg){N.zg=0;if(N.follow&&N.vis){N.zo=clamp(m.getZoom()-N.vis.z,-3,2.5);N.vis.zo=N.zo}}});
+ m.on('error',e=>dbg('map',(e&&e.error&&e.error.message)||'map error'));if(m.getCanvasContainer){const cv=m.getCanvasContainer();let t0=0,sx=0,sy=0;const cl=()=>clearTimeout(t0);cv.addEventListener('touchstart',e=>{cl();if(e.touches.length!==1)return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;t0=setTimeout(()=>{const r=cv.getBoundingClientRect(),ll=m.unproject([sx-r.left,sy-r.top]);lpAsk(ll)},650)},{passive:true});cv.addEventListener('touchmove',e=>{const t=e.touches[0];if(t&&Math.hypot(t.clientX-sx,t.clientY-sy)>10)cl()},{passive:true});cv.addEventListener('touchend',cl);cv.addEventListener('touchcancel',cl)}
+ const free=()=>{N.follow=false;N.freeAt=Date.now();btns()};['dragstart','pitchstart'].forEach(ev=>m.on(ev,e=>{if(e&&e.originalEvent)free()}));try{m.touchZoomRotate.disableRotation()}catch(e){}m.on('zoomstart',e=>{if(e&&e.originalEvent)N.zg=1});m.on('zoomend',()=>{if(N.zg){N.zg=0;if(N.follow&&N.vis){N.zo=clamp(m.getZoom()-N.vis.z,-3,2.5);N.vis.zo=N.zo}}});
  const me=h('div','nvme','<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l7 17-7-4-7 4z"/></svg>');N.mk.me=new maplibregl.Marker({element:me,rotationAlignment:'viewport',pitchAlignment:'viewport'}).setLngLat([lo,la]).addTo(m);N.me=me;
  const de=h('div','nvdest','<span></span><i></i>');de.firstChild.textContent=N.dest.name;N.mk.dest=new maplibregl.Marker({element:de,anchor:'bottom'}).setLngLat([N.dest.lon,N.dest.lat]).addTo(m)}
 function cam(){const m=N.map,v=N.vis;if(!m||!v||!N.follow)return;N.easeUntil=Date.now()+650;try{m.easeTo({center:[v.lo,v.la],bearing:v.b,zoom:clamp(v.z+(v.zo||0),12,19.5),pitch:v.pt==null?58:v.pt,padding:{top:270,bottom:150,left:0,right:0},duration:600})}catch(e){}}
@@ -4383,7 +4386,7 @@ function setRoute(R,o){o=o||{};N.R=R;N.arK=null;dbg('route','m='+R.m+' s='+R.s+'
  try{const t=trip;if(t){const k=Math.max(1,Math.ceil(R.geom.length/140));t.r.geom=R.geom.filter((_,i)=>i%k===0||i===R.geom.length-1);
   if(o.rr){t.prevMi=(t.prevMi||0)+(t.along||0)*t.mi;t.mi=R.m/1609.34;t.eta=R.s/60;t.eta0=(Date.now()-t.t0)/60000+t.eta;t.rerouted=1;t.said={}}
   t.along=0;t.done=0;t.dir=null}}catch(e){}
- N.rem=R.m;N.eta=R.s;N.next=N.man.find(x=>x.o>8)||null;N.nextD=N.next?N.next.o:null;N.next2=null;if(!o.rr&&!N.planS)N.planS=R.s;if(!o.rr)parkNear();N.camList=[];N.haz=[];N.feat=[];N.fx=FC([]);N.bends=findBends(R);loadRpts();N.aheadAt=0;setData('nvx',N.fx);loadCams(R);setTimeout(loadAhead,300)}
+ N.rem=R.m;N.eta=R.s;N.live=null;N.lvT=Date.now();N.next=N.man.find(x=>x.o>8)||null;N.nextD=N.next?N.next.o:null;N.next2=null;if(!o.rr&&!N.planS)N.planS=R.s;if(!o.rr)parkNear();N.camList=[];N.haz=[];N.feat=[];N.fx=FC([]);N.bends=findBends(R);loadRpts();N.aheadAt=0;setData('nvx',N.fx);loadCams(R);setTimeout(loadAhead,300)}
 async function reroute(why){if(N.rrBusy||!N.pos)return;dbg('reroute',why);if(N.drv)N.drv.rr++;N.rrBusy=1;N.rrT=Date.now();try{if(why==='off')say('Rerouting.');
  const rs=await fetchRoutes({from:N.pos,alts:false,via:N.via});if(N.on&&rs&&rs[0]){N.routes=rs;setRoute(rs[0],{rr:true});if(why==='via')say('Stop added. Arrival '+clock(Date.now()+rs[0].s*1000)+'.')}}catch(e){if(why==='via')say('I could not add that stop.')}N.rrBusy=0}
 async function loadCams(R){if(P().cams===false)return;try{const p=N.pos||{la:R.geom[0][0],lo:R.geom[0][1]},d=await post('/nav/cams',{lat:p.la,lon:p.lo,r:7000});if(R!==N.R)return;const k=Math.cos(p.la*Math.PI/180),g=R.geom,out=[];
@@ -4399,7 +4402,7 @@ function update(p){const R=N.R;if(!R||!N.map||!N.on)return;const c=p.coords,la=c
  if(!on){N.offN=(N.offN||0)+1;N.offT=N.offT||now;if(acc<80&&N.offN>=3&&now-N.offT>6000&&now-(N.rrT||0)>15000)reroute('off')}else{N.offN=0;N.offT=0}
  try{const t=trip;if(t&&t.r&&t.r.b&&(Math.abs(t.r.b.lat-N.dest.lat)>1e-4||Math.abs(t.r.b.lon-N.dest.lon)>1e-4)&&!N.rrBusy){N.dest={lat:t.r.b.lat,lon:t.r.b.lon,name:t.r.to||N.dest.name};N.via=[];if(N.mk.dest)N.mk.dest.setLngLat([N.dest.lon,N.dest.lat]);reroute('dest')}}catch(e){}
  if(N.via.length){const rv=N.via.filter(v=>mm(la,lo,v.lat,v.lon)>70);if(rv.length!==N.via.length)N.via=rv}
- N.rem=Math.max(0,R.m-N.along);N.eta=R.s*N.rem/Math.max(1,R.m);
+ N.rem=Math.max(0,R.m-N.along);N.eta=N.live?N.live.s*N.rem/Math.max(1,N.live.m):R.s*N.rem/Math.max(1,R.m);if(!N.lvT)N.lvT=now-60000;if(now-N.lvT>120000&&!N.rrBusy&&!N.lvBusy&&N.rem>1500){N.lvT=now;liveCheck()}
  const nx=(N.man||[]).find(x=>x.o>N.along+8);N.next=nx||null;N.nextD=nx?nx.o-N.along:null;N.next2=nx?(N.man||[]).find(x=>x.o>nx.o):null;
  if(N.rem<900&&N.park&&!N.said.park){N.said.park=1;loud('haz')&&say('Nearest car park is '+N.park.name+', '+spoken(N.park.d)+' from your destination.');chip('Car park \u00b7 '+N.park.name)}
  if(N.rem<30&&!N.arrived)arrive();
@@ -4441,20 +4444,26 @@ async function loadAhead(){if(N.aheadBusy||!N.R)return;N.aheadBusy=1;const R=N.R
   N.feat=(d.feat||[]).map(x=>({...x,al:proj(R,x.la,x.lo,25)})).filter(x=>x.al!=null).sort((a,b)=>a.al-b.al);
   N.fx=FC(N.feat.map(x=>({type:'Feature',properties:{k:x.k},geometry:{type:'Point',coordinates:[x.lo,x.la]}})));setData('nvx',N.fx)}catch(e){}N.aheadBusy=0}
 function guide2(now){const al=N.along;
+ (N.haz||[]).forEach(x=>{const k2='e:'+x.la.toFixed(4)+x.lo.toFixed(4),d2=x.al-al;if(d2>1300&&d2<12000&&(x.sev>=3||x.dl>=5||x.c===8)&&!N.said[k2]){N.said[k2]=1;const t=HZ[x.c]||'incident';loud('haz')&&say(capital(t)+' ahead in '+fmtD(d2)+(x.dl?', about '+x.dl+' minutes of delay':'')+'.');chip(capital(t)+' \u00b7 '+fmtD(d2)+(x.dl?' \u00b7 +'+x.dl+' min':''));if(!N.rrBusy)fasterCheck()}});
  (N.haz||[]).forEach(x=>{const key='h:'+x.la.toFixed(4)+x.lo.toFixed(4),d=x.al-al;if(d>0&&d<1300&&!N.said[key]){N.said[key]=1;const t=HZ[x.c]||'incident';loud('haz')&&say(capital(t)+' ahead in '+spoken(d)+'.');chip(capital(t)+' \u00b7 '+fmtD(d));if((x.c===8||(x.c===1&&x.sev>=3))&&!N.rrBusy)fasterCheck()}});
  (N.feat||[]).forEach(x=>{const lm=x.k==='bump'?250:x.k==='school'?350:0,key='f:'+x.k+x.la.toFixed(4)+x.lo.toFixed(4),d=x.al-al;if(lm&&d>0&&d<lm&&!N.said[key]){N.said[key]=1;if(x.k==='bump'&&(N.spd||0)<12)return;if(loud('feat')&&now-(N.featT||0)>20000){N.featT=now;say(x.k==='bump'?'Speed bump ahead.':'School ahead, take care.')}chip(x.k==='bump'?'Speed bump':'School ahead')}});
  (N.bends||[]).forEach((x,i)=>{const key='b'+i,d=x.al-al;if(d>0&&d<350&&!N.said[key]){N.said[key]=1;if((N.spd||0)>30&&loud('feat')&&now-(N.featT||0)>20000){N.featT=now;say('Sharp '+x.dir+' bend ahead.')}}});
  (N.rpts||[]).forEach(r=>{const key='r:'+r.t,d=r.al-al;if(d>0&&d<500&&!N.said[key]){N.said[key]=1;const ago=now-r.t<3*3600e3?' '+Math.round((now-r.t)/60000)+' minutes ago':'';loud('haz')&&say('You flagged '+r.l.toLowerCase()+' near here'+ago+'.');chip(r.l+' \u00b7 '+fmtD(d))}});
- if(N.along>(N.aheadAt||0)+6000&&!N.aheadBusy){N.aheadAt=N.along;loadAhead()}
+ if(N.along>(N.aheadAt||0)+3000&&!N.aheadBusy){N.aheadAt=N.along;loadAhead()}
  const sp=N.spd||0;if(N.lim&&sp>N.lim+3){N.ovT=N.ovT||now;if(now-N.ovT>5000&&now-(N.ovSay||0)>90000&&loud('speed')){N.ovSay=now;say('Speed limit is '+N.lim+'.')}}else N.ovT=0}
 async function wake(on){try{if(on){if(!N.wl&&navigator.wakeLock){N.wl=await navigator.wakeLock.request('screen');if(N.wl&&N.wl.addEventListener)N.wl.addEventListener('release',()=>{N.wl=null})}}else if(N.wl){const w=N.wl;N.wl=null;await w.release()}}catch(e){dbg('wake',e&&e.message)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&N.on)wake(true)});
 const who=()=>{try{return (cfg&&cfg.name)||'sir'}catch(e){return 'sir'}};
 function fuelCheck(R){try{const r=window.jvRange&&window.jvRange();if(!r||!N.on)return;const need=R.m/1609.34;if(r.mi<need+20){const t=trip,c=((t&&t.fuel)||[]).slice().sort((a,b)=>a.price-b.price)[0];say('Fuel is tight, '+who()+'. About '+r.mi+' miles left, '+Math.round(need)+' to go.'+(c?' Cheapest on route is '+(+c.price).toFixed(1)+' pence.':''));chip('Fuel tight \u00b7 '+r.mi+' mi left')}}catch(e){}}
 const capital=t=>t?t.charAt(0).toUpperCase()+t.slice(1):t;
+async function liveCheck(){N.lvBusy=1;const R=N.R;try{const rs=await fetchRoutes({from:N.pos,alts:true,via:N.via});if(!N.on||R!==N.R||!rs||!rs.length)return;
+ const rem=N.rem,mid=at(N.along+rem/2);let own=null,dm=1e9;rs.forEach(r=>{const g=r.geom;let b=1e9;for(let i=0;i<g.length;i++){const d=mm(mid[0],mid[1],g[i][0],g[i][1]);if(d<b)b=d}if(b<dm){dm=b;own=r}});
+ const prev=N.eta;if(own&&dm<350){N.live={s:own.s,m:own.m};R.d=own.d||0;loadAhead();const nw=own.s,df=Math.round((nw-prev)/60);dbg('live',df+'min eta '+Math.round(nw/60));if(df>=3){const t='Traffic ahead has added '+df+' minutes. Arrival '+clock(Date.now()+nw*1000)+'.';say(t);chip('+'+df+' min delay \u00b7 arrive '+clock(Date.now()+nw*1000),null,null,8000)}else if(df<=-4)chip('Traffic eased \u00b7 arrive '+clock(Date.now()+nw*1000),null,null,6000)}
+ let best=rs[0];rs.forEach(r=>{if(r.s<best.s)best=r});const cur=N.live?N.live.s:prev;
+ if(best!==own&&best.s<cur-180&&!N.pend){const sv=Math.round((cur-best.s)/60);N.routes=rs;N.pend=best;setTimeout(()=>{N.pend=null},60000);loud('faster')&&say('A faster route is available, saving '+sv+' minutes.');chip('Faster route \u00b7 saves '+sv+' min','Switch',()=>{setRoute(best,{rr:true});N.pend=null;chip()},20000)}}catch(e){dbg('liveErr',e&&e.message)}N.lvBusy=0}
 async function fasterCheck(){try{if(!N.pos||N.rem<3000)return;const rs=await fetchRoutes({from:N.pos,alts:true,via:N.via});if(!N.on||!rs||!rs.length)return;
  const cur=N.eta;let best=rs[0];rs.forEach(r=>{if(r.s<best.s)best=r});
- if(best.s<cur-180){const sv=Math.round((cur-best.s)/60);N.routes=rs;N.pend=best;loud('faster')&&say('A faster route is available, saving '+sv+' minutes.');chip('Faster route · saves '+sv+' min','Switch',()=>{setRoute(best,{rr:true});N.pend=null;chip()},20000)}}catch(e){}}
+ if(best.s<cur-180){const sv=Math.round((cur-best.s)/60);N.routes=rs;N.pend=best;setTimeout(()=>{N.pend=null},60000);loud('faster')&&say('A faster route is available, saving '+sv+' minutes.');chip('Faster route · saves '+sv+' min','Switch',()=>{setRoute(best,{rr:true});N.pend=null;chip()},20000)}}catch(e){}}
 function limit(now){const R=N.R;let mph=null;for(const x of R.lim||[])if(N.along>=x[0]&&N.along<x[1]){mph=Math.round(x[2]/1.609344/5)*5;break}
  if(mph==null&&!(R.lim||[]).length&&now-(N.limAt||0)>25000&&N.pos){N.limAt=now;post('/nav/limit',{lat:N.pos.la,lon:N.pos.lo,hdg:N.pos.hd}).then(d=>{if(d&&d.mph)N.lim=d.mph}).catch(()=>{})}
  if(mph!=null)N.lim=mph}
@@ -4471,17 +4480,20 @@ function setS(nx){const s=$n('nvS');s.textContent='';if(/^ARRIVE/.test(nx.m)){s.
 const thenBit=nx=>{const n2=N.next2;return n2&&n2.o-nx.o<160&&!/^ARRIVE|WAYPOINT/.test(n2.m)?', then '+phrase(n2):''};
 const MAN_RE=/TURN|ROUNDABOUT|KEEP|BEAR|EXIT|LEAVE|SWITCH|MERGE|SHARP|UTURN|FORK/;
 function zw(a,b,c,d,z){const s=[[10,a],[14,b],[17,c],[19,d]];z=clamp(z,10,19);for(let i=0;i<3;i++){if(z<=s[i+1][0]){const t=(Math.pow(1.5,z-s[i][0])-1)/(Math.pow(1.5,s[i+1][0]-s[i][0])-1);return s[i][1]+(s[i+1][1]-s[i][1])*t}}return d}
+function exitOf(E){const R=N.R;let prev=null,seen=0,run=0,cand=null;for(let d=E+8;d<=Math.min(R.m,E+110);d+=3){const a=at(d-3),b=at(d),h=brg(a[0],a[1],b[0],b[1]);if(prev!=null){const dh=Math.abs(((h-prev+540)%360)-180)/3;if(dh>1.2)seen=1;if(seen&&dh<.6){run+=3;if(run>=12&&cand==null)cand=d-12}else run=0}prev=h}return cand==null?Math.min(R.m,E+45):cand}
 function arrows(){const R=N.R,m=N.map;if(!R||!m||!N.styleOk)return;const list=(N.man||[]).filter(x=>x.o>N.along+4&&x.o-N.along<1600&&MAN_RE.test(x.m||'')&&!/ARRIVE|WAYPOINT/.test(x.m)).slice(0,3),zz=(m.getZoom?m.getZoom():17),key=list.map(x=>x.o).join(',')+'|'+(Math.round(zz*3)/3);if(key===N.arK)return;N.arK=key;
- const Ls=[],Hs=[],kx=Math.cos(at(N.along)[0]*Math.PI/180),mpp=78271.5*kx/Math.pow(2,zz),sw=zw(3,6,12,20,zz),hw=sw*1.35*mpp,hl=sw*2.2*mpp;
- list.forEach((x,i)=>{const idx=R.steps.indexOf(x),nx=R.steps[idx+1],rb=/ROUNDABOUT/.test(x.m),len=rb?clamp(((nx&&nx.o)||x.o+70)-x.o,35,100):14,s0=Math.max(0,x.o-22),e0=Math.min(R.m,x.o+len),co=[];
+ const Ls=[],Hs=[],kx=Math.cos(at(N.along)[0]*Math.PI/180),mpp=78271.5*kx/Math.pow(2,zz),sw=zw(2.5,4.5,8.5,14,zz),hw=sw*2.1*mpp,hl=sw*3.3*mpp;
+ list.forEach((x,i)=>{const idx=R.steps.indexOf(x),nx=R.steps[idx+1],rb=/ROUNDABOUT/.test(x.m),len=rb?3:14,s0=Math.max(0,x.o-22),e0=Math.min(R.m,x.o+len),co=[];
   const X=p=>[p[1]*kx*111320,p[0]*110540],U=(p,q)=>{const a=X(p),b=X(q),l=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l]};
-  if(rb){const P0=X(at(s0)),P1=X(at(e0)),u0=U(at(Math.max(0,s0-4)),at(s0+4)),u1=U(at(Math.max(0,e0-4)),at(Math.min(R.m,e0+4))),L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1])*1.15;
+  if(0&&rb){const P0=X(at(s0)),P1=X(at(e0)),u0=U(at(Math.max(0,s0-4)),at(s0+4)),u1=U(at(Math.max(0,e0-4)),at(Math.min(R.m,e0+4))),L=Math.hypot(P1[0]-P0[0],P1[1]-P0[1])*1.15;
    for(let q=0;q<=16;q++){const t=q/16,t2=t*t,t3=t2*t,h00=2*t3-3*t2+1,h10=t3-2*t2+t,h01=-2*t3+3*t2,h11=t3-t2,x=h00*P0[0]+h10*u0[0]*L+h01*P1[0]+h11*u1[0]*L,y=h00*P0[1]+h10*u0[1]*L+h01*P1[1]+h11*u1[1]*L;co.push([x/(kx*111320),y/110540])}}
   else{for(let d=s0;d<e0;d+=3){const p=at(d);co.push([p[1],p[0]])}const pe=at(e0);co.push([pe[1],pe[0]])}
   Ls.push({type:'Feature',properties:{k:i},geometry:{type:'LineString',coordinates:co}});
   const bl=co[co.length-1];let ai=co.length-2;while(ai>0&&Math.hypot((bl[0]-co[ai][0])*kx*111320,(bl[1]-co[ai][1])*110540)<4)ai--;const a=[co[ai][1],co[ai][0]],b=[bl[1],bl[0]],dx=(b[1]-a[1])*kx*111320,dy=(b[0]-a[0])*110540,dl=Math.hypot(dx,dy)||1,ux=dx/dl,uy=dy/dl,P=(f,s)=>[b[1]+(ux*f-uy*s)/(111320*kx),b[0]+(uy*f+ux*s)/110540];
-  Hs.push({type:'Feature',properties:{k:i},geometry:{type:'Polygon',coordinates:[[P(0,hw),P(hl,0),P(0,-hw),P(0,hw)]]}})});
- N.arL=FC(Ls);N.arH=FC(Hs);try{m.getSource('nvar').setData(N.arL);m.getSource('nvah').setData(N.arH)}catch(e){}}
+  Hs.push({type:'Feature',properties:{k:i},geometry:{type:'Polygon',coordinates:[[P(hl,0),P(0,hw),P(hl*.3,0),P(0,-hw),P(hl,0)]]}})});
+ N.arL=FC(Ls);N.arH=FC(Hs);try{m.getSource('nvar').setData(N.arL);m.getSource('nvah').setData(N.arH)}catch(e){}
+ if(N.mk.rbx){N.mk.rbx.remove();N.mk.rbx=null}
+ {const rbx=list.find(x=>/ROUNDABOUT/.test(x.m)&&x.o-N.along<420);if(rbx){const p=at(exitOf(rbx.o)),el=document.createElement('div');el.className='nvrbx';el.textContent=rbx.re||'';N.mk.rbx=new maplibregl.Marker({element:el}).setLngLat([p[1],p[0]]).addTo(m)}}}
 function idleCtl(){const r=$n('nvR');if(!r)return;const q=$n('nvRq');r.classList.toggle('idle',Date.now()-(N.touch||0)>7000&&(N.spd||0)>8&&!!N.follow&&!N.arrived&&!(q&&q.classList.contains('on')))}
 function paintX(R,nx){idleCtl();const t=$n('nvTop');if(t)t.classList.toggle('near',!!nx&&N.nextD<150);arrows();
  if(!R.sg&&N.segs)R.sg='linear-gradient(90deg,'+N.segs.map(s=>{const a=(s[0]/R.m*100).toFixed(2),b=(s[1]/R.m*100).toFixed(2);return s[2]+' '+a+'%,'+s[2]+' '+b+'%'}).join(',')+')';
@@ -4518,6 +4530,10 @@ function build(){if($n('nv'))return;const o=h('div');o.id='nv';
  $n('nvRp').onclick=()=>$n('nvRq').classList.toggle('on')}
 function minimise(on){N.min=!!on;const o=$n('nv'),d=document.getElementById('drive'),b=document.getElementById('dNav'),tp=document.getElementById('tpill');if(o)o.classList.toggle('min',N.min);document.body.classList.toggle('nvon',!N.min&&N.on);
  if(N.min){if(d)d.classList.add('open');if(tp)tp.classList.remove('show');if(b)b.textContent='MAP'}else{if(b)b.textContent='NAV';if(N.map){try{N.map.resize()}catch(e){}}if(N.on){N.vis=null;recenter()}}}
+function exportDrives(){const a=LSr('jarvisDrives',[]);if(!a.length){try{toast('No drives yet')}catch(e){}return}const q=s=>'"'+String(s).replace(/"/g,'""')+'"',L=['date,time,destination,miles,minutes,avg_mph,top_mph,over_limit_pct,hard_brakes,reroutes,stopped_min'];
+ a.forEach(r=>{const d=new Date(r.d);L.push([d.toLocaleDateString('en-GB'),d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),q(r.to),r.mi,r.min,r.avg,r.max,r.over,r.br,r.rr,r.stop].join(','))});const txt=L.join('\n');
+ try{const f=new File([txt],'jarvis-drives.csv',{type:'text/csv'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Drive log'});return}}catch(e){}
+ try{navigator.clipboard.writeText(txt);toast('Drive log copied (CSV)')}catch(e){}}
 async function wxCheck(R){try{const d=N.dest,r=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+(+d.lat).toFixed(3)+'&longitude='+(+d.lon).toFixed(3)+'&hourly=temperature_2m,precipitation_probability,weather_code&forecast_days=2&timezone=auto'),w=await r.json();if(!N.on||N.R!==R||!w.hourly)return;
  const t=Date.now()+R.s*1000;let k=0,bd=1e18;w.hourly.time.forEach((s,i)=>{const x=Math.abs(new Date(s).getTime()-t);if(x<bd){bd=x;k=i}});
  const pp=w.hourly.precipitation_probability[k],tp=w.hourly.temperature_2m[k],wc=w.hourly.weather_code[k];let m=null;
@@ -4542,7 +4558,7 @@ async function open(){if(N.on||typeof trip==='undefined'||!trip||!trip.r||!trip.
   N.next=null;N.t0=Date.now();N.planS=rs[0].s;setTimeout(holCheck,1500);setTimeout(()=>typChip(rs[0]),3500);setTimeout(()=>floodCheck(rs[0]),9000);setTimeout(()=>wxCheck(rs[0]),12500);paint();overview();previewPills();clearTimeout(N.pvT);N.pvT=setTimeout(()=>{if(N.on&&!N.freeAt){recenter()}},rs.length>1?4500:2200);
   say('Route set, '+who()+'. '+fmtT(rs[0].s)+' to '+N.dest.name+(rs[0].via?', via '+rs[0].via:'')+(rs[0].n>1?', confirmed by '+['','','two','three'][rs[0].n]+' sources':'')+'.');setTimeout(()=>fuelCheck(rs[0]),6000)}
  catch(e){console.error(e);close();toast(/Unknown nav|Forbidden|Not found/i.test(e.message)?'Update the Worker to use navigation':'Navigation: '+(e.message||'failed'))}}
-function close(){if(!N.on&&!$n('nv'))return;if(N.min)minimise(false);N.on=false;stopSim();document.body.classList.remove('nvon');clearTimeout(N.pvT);clearPills();{const a=$n('nvArr');if(a)a.style.display='none'}wake(false);N.arrived=0;try{(N.mk.cams||[]).forEach(m=>m.remove());Object.values(N.mk).forEach(m=>m&&m.remove&&m.remove());N.map&&N.map.remove()}catch(e){}N.map=null;N.mk={};N.R=null;N.poi=[];sheet(false);const o=$n('nv');if(o)o.classList.remove('on')}
+function close(){if(!N.on&&!$n('nv'))return;if(N.mk.rbx){try{N.mk.rbx.remove()}catch(e){}N.mk.rbx=null}if(N.min)minimise(false);N.on=false;stopSim();document.body.classList.remove('nvon');clearTimeout(N.pvT);clearPills();{const a=$n('nvArr');if(a)a.style.display='none'}wake(false);N.arrived=0;try{(N.mk.cams||[]).forEach(m=>m.remove());Object.values(N.mk).forEach(m=>m&&m.remove&&m.remove());N.map&&N.map.remove()}catch(e){}N.map=null;N.mk={};N.R=null;N.poi=[];sheet(false);const o=$n('nv');if(o)o.classList.remove('on')}
 window.jvNavOpen=open;window.jvNavClose=close;
 // ---------- sheet
 function sheet(on){const s=$n('nvSh');if(!s)return;if(!on){s.classList.remove('on');return}if(!N.R)return;fill(s);s.classList.add('on')}
@@ -4558,6 +4574,7 @@ function fill(s){s.innerHTML='<i></i>';const sec=t=>s.append(h('h6','',t));
  sec('Voice');const vb=h('div','row'),vv=P().verb||'full';[['Full','full'],['Less chatty','less'],['Turns only','turns']].forEach(([l,k])=>rc(vb,l,vv===k,()=>{setP({verb:k});fill(s)}));s.append(vb);
  sec('Preview');const sm=h('div','row');rc(sm,'Simulate drive',!!N.sim,()=>{simulate(1);sheet(false)});rc(sm,'Fast \u00d74',false,()=>{simulate(4);sheet(false)});if(N.sim)rc(sm,'Stop',false,()=>{stopSim();fill(s)});s.append(sm);
  sec('Recent drives');{const a=(()=>{try{return JSON.parse(localStorage.jarvisDrives||'[]')}catch(e){return[]}})().slice(-5).reverse();if(!a.length)s.append(h('div','li','<span>No drives yet</span>'));a.forEach(r=>{const l=h('div','li','<span></span><em></em>');l.firstChild.textContent=r.to;l.lastChild.textContent=new Date(r.d).toLocaleDateString('en-GB',{weekday:'short'})+' '+r.mi+' mi \u00b7 '+r.min+' min \u00b7 top '+r.max;s.append(l)})}
+ {const rw=h('div','row');rc(rw,'Export drives (CSV)',false,exportDrives);s.append(rw)}
  sec('Debug');{const pre=h('pre','nvdbg');pre.textContent=dbgText();s.append(pre);const row=h('div','row');rc(row,'Copy log',false,()=>{try{navigator.clipboard.writeText(dbgText());toast('Log copied')}catch(e){}});rc(row,'Clear',false,()=>{DBG.length=0;try{localStorage.removeItem('jarvisDbg')}catch(e){}fill(s)});s.append(row)}
  sec('Directions');const dl=h('div');(N.man||[]).filter(x=>x.o>N.along).slice(0,40).forEach(x=>{const r=h('div','li',iconOf(x,22)+'<span>'+capital(phrase(x))+'</span><em>'+fmtD(x.o-N.along)+'</em>');dl.append(r)});s.append(dl);
  const ac=h('div','acts'),b=(t,cls,fn)=>{const e=h('button',cls,t);e.onclick=fn;ac.append(e)};
@@ -4584,7 +4601,9 @@ function navCtx(){const R=N.R;if(!R)return '';const sp=Math.round(N.spd||0),nx=N
  if(R.n>1)bits.push(R.n+' route sources agree within '+Math.max(1,Math.round(R.spread/60))+' min.');return bits.join(' ')}
 const _bs=window.buildSystem;if(_bs)window.buildSystem=function(){let s=_bs.apply(this,arguments);try{if(N.on&&N.R)s+='\nNAVIGATION: '+navCtx()}catch(e){}return s};
 const CAT={fuel:['Fuel','fuel'],petrol:['Fuel','fuel'],coffee:['Coffee','coffee'],food:['Food','restaurant'],toilets:['Toilets','public toilet'],toilet:['Toilets','public toilet'],parking:['Parking','car park'],charging:['Charging','ev charging station'],charge:['Charging','ev charging station']};
-function addVia(st){if(N.via.some(v=>mm(v.lat,v.lon,st.lat,st.lon)<150)){say('That stop is already on the route.');return}if(N.via.length>=3){say('Three stops is the limit.');return}const a=proj(N.R,st.lat,st.lon,2500);st.al=a==null?1e12:a;N.via.push(st);N.via.sort((x,y)=>x.al-y.al);reroute('via')}
+function lpAsk(ll){if(!N.on||!N.R)return;chip('Route via this point?','Add stop',()=>{addVia({name:'Pinned point',lat:ll.lat,lon:ll.lng});chip('')},9000)}
+function bestOrder(v){if(v.length<2||!N.pos)return v;const P=a=>a.length<2?[a]:a.flatMap((x,i)=>P([...a.slice(0,i),...a.slice(i+1)]).map(r=>[x,...r])),d=N.dest;let best=v,bc=1e18;P(v).forEach(p=>{let q=0,la=N.pos.la,lo=N.pos.lo;p.forEach(s=>{q+=mm(la,lo,s.lat,s.lon);la=s.lat;lo=s.lon});q+=mm(la,lo,d.lat,d.lon);if(q<bc){bc=q;best=p}});return best}
+function addVia(st){if(N.via.some(v=>mm(v.lat,v.lon,st.lat,st.lon)<150)){say('That stop is already on the route.');return}if(N.via.length>=3){say('Three stops is the limit.');return}const a=proj(N.R,st.lat,st.lon,2500);st.al=a==null?1e12:a;N.via.push(st);{const before=N.via.slice();N.via=bestOrder(N.via);if(N.via.length>2&&N.via.some((s,i)=>s!==before[i]))say('I ordered your stops to save distance.')}reroute('via')}
 const RK={police:['police','Police'],'speed trap':['police','Police'],'speed camera':['cam','Mobile camera'],'mobile camera':['cam','Mobile camera'],accident:['crash','Crash'],crash:['crash','Crash'],hazard:['hazard','Hazard'],debris:['hazard','Debris'],pothole:['pothole','Pothole'],roadworks:['works','Roadworks'],closed:['closed','Closure'],'road closed':['closed','Closure'],breakdown:['hazard','Breakdown']};
 const LSr=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}};
 function report(kind){if(!N.pos)return false;const k=RK[kind]||RK.hazard,a=LSr('jarvisRpt',[]);a.push({t:Date.now(),la:N.pos.la,lo:N.pos.lo,k:k[0],l:k[1]});try{localStorage.setItem('jarvisRpt',JSON.stringify(a.slice(-200)))}catch(e){}loadRpts();say('Noted. I will flag it here next time.');chip(k[1]+' reported');return true}
