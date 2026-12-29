@@ -44,6 +44,9 @@ html[data-black="1"]:not([data-tone=day]){--bg:#000;--p1:oklch(.19 calc(.02*var(
 .fld{color:var(--fi);background:linear-gradient(155deg,color-mix(in oklab,var(--f0) 90%,#fff),var(--f0) 58%)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overscroll-behavior:none}
+/* iOS 26 hands a Home Screen app a page that is short by the height of the status bar, and paints nothing fixed below it (WebKit 301108).
+   So there the page itself is as tall as the screen, and full-screen layers hang from the page instead of from the short viewport */
+html.pwa{height:auto;overflow:hidden;min-height:var(--H,100vh)}.pwa body{position:absolute;overflow:hidden;overflow:clip;bottom:auto;height:var(--H,100vh)}.pwa :is(#xs,#sheet,#story,#picker,#nv,#boot,.cfm,#wb){position:absolute;bottom:auto;height:var(--H,100vh)}.pwa #nvRs{position:absolute}
 html{-webkit-text-size-adjust:100%;font-size:16px}body.big{font-size:18px}html:has(body.big){font-size:18px}
 body{position:fixed;inset:0;height:var(--H,100dvh);overflow:hidden;font-family:var(--f);font-feature-settings:"tnum" 0;line-height:1.35;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
 button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
@@ -597,12 +600,13 @@ const Cache = (() => {
       <div class="toggles"><button class="pill" id="hcReload">Load the latest version</button></div>
     </details>
     <button class="btn xbtn" id="sHelp" style="margin-top:20px">What Jarvis can do</button>
-    <div class="note" id="sVer">Build 84</div>
+    <div class="note" id="sVer">Build 84.1</div>
     <button class="btn pri xbtn" id="sSave" style="position:sticky;bottom:0">Done</button>
   </div>
 </div>
 
 <script>
+if (navigator.standalone === true || matchMedia('(display-mode: standalone)').matches) document.documentElement.classList.add('pwa');
 /* ============================================================
    JARVIS ENGINE
    One module per job. Nothing here draws a screen: modules change
@@ -1211,6 +1215,8 @@ Object.assign(COMMANDS, { trip: COMMANDS.drive, brief: COMMANDS.briefing, reveal
 /* ===================== SETTINGS =====================
    Every change is kept as you make it; there is nothing to lose by closing. */
 const CAR_COL = ['#f4f6f8', '#2a3036', '#aeb7bf', '#d33a3a', '#2f6fd6', '#f2c230'], sheetOpen = () => $('sheet').classList.contains('open');
+/* what the phone says the status bar takes, measured, because iOS 26 sometimes says nothing */
+const satPx = () => { const e = document.createElement('i'); e.style.cssText = 'position:absolute;visibility:hidden;padding-top:env(safe-area-inset-top,0px)'; document.body.append(e); const v = parseFloat(getComputedStyle(e).paddingTop) || 0; e.remove(); return v; };
 const isStandalone = () => navigator.standalone === true || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches), isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 /* on/off buttons: [element, is it on?, flip it] */
 const TOGGLES = [
@@ -1337,7 +1343,7 @@ const clock=ms=>new Date(ms).toLocaleTimeString('en-GB',{timeZone:'Europe/London
 const spoken=m=>{const yd=m*1.0936;if(yd<1000)return Math.max(50,Math.round(yd/50)*50)+' yards';const mi=Math.round(m/1609.34*2)/2;return mi===1?'a mile':mi===.5?'half a mile':mi+' miles'};
 const N={on:false,map:null,R:null,routes:[],si:0,along:0,said:{},via:[],follow:true,bear:null,spd:null,cams:[],camList:[],mk:{},poi:[],tr:{}};
 window.__nav=N;N.t={fx:()=>fxEnsure(),ap:()=>applyCar(),amb:()=>amb(),sun:(a,b,d)=>sunPos(a,b,d),wx:()=>paintWx(),rp:()=>paintRp(),pt:()=>paint(),gd:()=>guide(Date.now())};
-const BUILD='Build 84';
+const BUILD='Build 84.1';
 const DBG=(()=>{try{return JSON.parse(localStorage.jarvisDbg||'[]')}catch(e){return[]}})();
 function dbg(k,m){try{DBG.push({t:Date.now(),k,m:String(m).slice(0,160)});if(DBG.length>200)DBG.splice(0,DBG.length-200);if(!dbg.w)dbg.w=setTimeout(()=>{dbg.w=0;try{localStorage.setItem('jarvisDbg',JSON.stringify(DBG))}catch(e){}},1500)}catch(e){}}
 window.__dbg=dbg;N.dbgt=()=>dbgText();
@@ -3090,12 +3096,12 @@ window.J5orb = cv => { const o = new Orb(cv, true), f = () => on('nvon') && !doc
   $('vNow').addEventListener('scroll', () => { const y = $('vNow').scrollTop, a = y > innerHeight * .62; $('stage').style.transform = `translateY(${-y * .45}px)`; if (a !== Shell.away) { Shell.away = a; Shell.run(); } }, { passive: true });
   document.addEventListener('visibilitychange', () => { Shell.run(); if (!document.hidden) { Now.paint(); Now.feed(); } }); if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => Shell.run());
   /* iOS reports a short viewport for Home Screen apps */
-  const fit = () => { const st = isStandalone(), wide = innerWidth > innerHeight, a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height); document.documentElement.style.setProperty('--H', (st ? Math.max(innerHeight, wide ? b : a) : innerHeight) + 'px'); }; fit(); addEventListener('resize', fit); addEventListener('resize', () => Shell.slide()); setTimeout(() => Shell.slide(), 60); addEventListener('orientationchange', () => setTimeout(fit, 250));
+  const fit = () => { const st = isStandalone(), wide = innerWidth > innerHeight, a = Math.max(screen.width, screen.height), b = Math.min(screen.width, screen.height); document.documentElement.style.setProperty('--H', (st ? isIOS() ? wide ? b : a : Math.max(innerHeight, wide ? b : a) : innerHeight) + 'px'); const R = document.documentElement; R.style.removeProperty('--sat'); if (st && !wide && isIOS() && a >= 812 && satPx() < 20) { const gap = a - innerHeight; R.style.setProperty('--sat', (gap >= 40 && gap <= 70 ? gap : ({ 812: 50, 844: 47, 852: 59, 874: 62, 896: 48, 912: 68, 926: 47, 932: 59, 956: 62 })[a] || 59) + 'px'); } }; fit(); addEventListener('resize', fit); /* the page never stays nudged up, except while the keyboard needs it */ const home = () => { const e = document.activeElement; if (scrollY && isStandalone() && !(e && /^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName))) scrollTo(0, 0); }; addEventListener('scroll', home, { passive: true }); addEventListener('focusout', () => setTimeout(home, 60)); addEventListener('resize', () => Shell.slide()); setTimeout(() => Shell.slide(), 60); addEventListener('orientationchange', () => setTimeout(fit, 250));
   Shell.tone(); Engine.start(); Shell.paintAccent(); Shell.tone(); Now.show(); sky(); Shell.run();
   /* boot: a second and a half, never a wait */
   const bt = $('boot'); setTimeout(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); }, new URLSearchParams(location.search).has('cmd') ? 300 : 1400); if (cfg.spokenBrief) document.addEventListener('pointerup', () => setTimeout(speakBriefWhenReady, 400), { once: true });
   setTimeout(() => { if (trip || needsSetup()) return; if (new Date().getDay() === 0 && localStorage.jarvisWk !== isoDay() && trips.some(t => t.ts > Date.now() - 7 * 864e5)) { localStorage.jarvisWk = isoDay(); toast('Your week on the road is ready in Log'); } }, 5000);
-  window.J5 = { Touch, Spring, Iso, OddsV, Strip, Crashes, Aide, Rings, Boot, Shell, Now, MapV, CarV, Log, Jv, Replay, Dial, SrcV, Sheet, Places, Story, Help, Pins };
+  window.J5 = { satPx, Touch, Spring, Iso, OddsV, Strip, Crashes, Aide, Rings, Boot, Shell, Now, MapV, CarV, Log, Jv, Replay, Dial, SrcV, Sheet, Places, Story, Help, Pins };
 })();
 
 })();
