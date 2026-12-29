@@ -1,14 +1,14 @@
-// JARVIS service worker v32: always fetches the latest app, works offline, shows alerts.
-const C = 'jarvis-v63', F = ['./', 'index.html', 'manifest.json'];
+// JARVIS service worker v84: always fetches the latest app, works offline, shows alerts.
+const C = 'jarvis-v86', F = ['./', 'index.html', 'manifest.json'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' })))).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== C) await caches.delete(k);
+  for (const k of await caches.keys()) if (k !== C && k !== 'jarvis-tts') await caches.delete(k);
   await self.clients.claim();
   for (const c of await self.clients.matchAll({ type: 'window' })) { try { c.navigate(c.url); } catch (x) {} }   // load the new version straight away
 })()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  if (/^(cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net)$/.test(new URL(e.request.url).hostname)) {   // map libraries: cache so the app works offline
+  if (/^https:\/\/(cdnjs\.cloudflare\.com|unpkg\.com|cdn\.jsdelivr\.net|tiles\.versatiles\.org\/assets\/lib)\//.test(e.request.url)) {   // map libraries: cache so the app works offline
     e.respondWith(caches.match(e.request).then(h => h || fetch(e.request).then(r => { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); return r; })));
     return;
   }
