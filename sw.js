@@ -1,9 +1,9 @@
-// JARVIS service worker v93: always fetches the latest app, works offline, shows alerts.
-const C = 'jarvis-v96', PAGE = './';
+// JARVIS service worker v94: always fetches the latest app, works offline, shows alerts.
+const C = 'jarvis-v97', PAGE = './', LIB = 'jarvis-lib-5.10.0';   // the map engine has its own shelf: a megabyte that only changes with its number
 /* the page itself must arrive whole, or this version is not installed and the old saved copy stays */
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(async c => { await c.add(new Request(PAGE, { cache: 'reload' })); await c.add('manifest.json').catch(() => {}); })); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  let old = 0; for (const k of await caches.keys()) if (/^jarvis-(?!tts$)/.test(k) && k !== C) { old = 1; await caches.delete(k); }   // other apps on this address keep theirs
+  let old = 0; for (const k of await caches.keys()) if (/^jarvis-(?!tts$)/.test(k) && k !== C && k !== LIB) { old = 1; await caches.delete(k); }   // other apps on this address keep theirs
   await self.clients.claim();
   if (old) for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ fresh: 1 });   // never reload from here: somebody may be driving. The page reloads itself when it is safe
 })()));
@@ -15,6 +15,9 @@ self.addEventListener('fetch', e => {
   }
   const u = new URL(e.request.url); if (u.origin !== location.origin) return;
   const page = e.request.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname), key = page ? PAGE : u.origin + u.pathname;   // one saved copy, whatever ?v= or ?cmd= follows
+  if (/\/maplibre-gl\.(js|css)$/.test(u.pathname)) { e.respondWith(caches.open(LIB).then(async c => (await c.match(key)) || fetch(e.request).then(r => { if (r.ok) e.waitUntil(c.put(key, r.clone())); return r; }))); return; }
+  /* the saved page opens at once and the newest one is fetched quietly behind it, ready for next time. ?v= in the address still goes and gets it */
+  if (page && !u.searchParams.has('v')) { const newest = () => fetch(PAGE, { cache: 'no-cache' }).then(async r => { if (r.ok) await (await caches.open(C)).put(PAGE, r.clone()); return r; }); e.respondWith(caches.open(C).then(c => c.match(PAGE)).then(h => { if (h) { e.waitUntil(newest().catch(() => {})); return h; } return newest(); })); return; }
   const net = fetch(page ? e.request.url : e.request, page ? { cache: 'no-store' } : undefined);
   const saved = net.then(r => { if (!r.ok) return; const c = r.clone(); return caches.open(C).then(x => x.put(key, c)); }); e.waitUntil(saved.catch(() => {}));
   if (!page) { e.respondWith(net.catch(async x => (await caches.match(key)) || Promise.reject(x))); return; }
