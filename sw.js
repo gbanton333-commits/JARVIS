@@ -1,5 +1,5 @@
-// JARVIS service worker v88: always fetches the latest app, works offline, shows alerts.
-const C = 'jarvis-v91', PAGE = './';
+// JARVIS service worker v89: always fetches the latest app, works offline, shows alerts.
+const C = 'jarvis-v92', PAGE = './';
 /* the page itself must arrive whole, or this version is not installed and the old saved copy stays */
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(async c => { await c.add(new Request(PAGE, { cache: 'reload' })); await c.add('manifest.json').catch(() => {}); })); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
