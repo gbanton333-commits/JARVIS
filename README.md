@@ -20,10 +20,11 @@ Set your route before you set off and keep your phone in a holder. Directions, s
 
 ## Credits
 **Maps and roads**
-- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence. Also used through Overpass, Photon and VersaTiles.
-- Map © [MapTiler](https://www.maptiler.com/copyright/) when a MapTiler key is set, otherwise [VersaTiles](https://versatiles.org).
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence. Also used through Overpass and Photon.
+- Map © [MapTiler](https://www.maptiler.com/copyright/) when a MapTiler key is set, otherwise [OpenFreeMap](https://openfreemap.org) with [OpenMapTiles](https://www.openmaptiles.org).
 - Routes, traffic, speed limits and search © TomTom.
-- Maps are drawn with MapLibre GL JS.
+- Maps are drawn with MapLibre GL JS in Jarvis' own style. Roofs are cut with [earcut](https://github.com/mapbox/earcut), ISC License, Copyright Mapbox. Buildings come from the map. Their windows, the street lamps and the garden trees are decoration.
+- Relief: [Mapzen terrain tiles](https://github.com/tilezen/joerd/blob/master/docs/attribution.md), including Environment Agency data.
 
 **Weather**
 - [Weather data by Open-Meteo.com](https://open-meteo.com), CC BY 4.0, simplified for display. Includes Met Office, Copernicus and GeoNames data.
