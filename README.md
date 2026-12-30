@@ -1,32 +1,45 @@
-# JARVIS PWA — v0.1.1 destination lookup error handling
+![Jarvis: know when to leave](share.png)
 
-This is a first incremental upgrade of the existing JARVIS PWA. It keeps the dark/cyan interface and existing voice/chat experience, adds a live destination-weather panel, hardens basic Worker request handling, and displays clear errors if the front end receives an unexpected response.
+# Jarvis
 
-## Files
-- `index.html` — PWA interface, voice/chat, live destination weather lookup.
-- `worker.js` — Cloudflare Worker backend. Deploy this file's contents as the Worker entry point.
-- `sw.js`, `manifest.json`, `icon-192.png`, `icon-512.png` — installable PWA shell.
+A driving assistant for the iPhone Home Screen, made for UK roads. It tells you when to leave, shows the road ahead, guides you turn by turn and keeps a log of your drives. The places in the picture are invented.
 
-## Cloudflare Worker setup
-Set these Worker variables/secrets:
-- `ALLOWED_ORIGIN` (variable): exact GitHub Pages origin, e.g. `https://gbanton333-commits.github.io` (origin only; no repository path or trailing slash).
-- `ANTHROPIC_API_KEY` (secret): your Anthropic API key. Never put it in GitHub Pages or this ZIP.
-- `ANTHROPIC_MODEL` (optional variable): defaults to `claude-sonnet-4-6`; set to a model available to your account if you choose to change it.
+## What it does
+- **Now:** how long the drive is, when to go, and what is in the way.
+- **Map:** search, fuel prices, traffic, rain and aircraft.
+- **Drive:** full screen directions, with junctions drawn from their real shape, speed limits, and your own car on the road.
+- **Car:** fill-ups, mileage, parking, MOT, tax and insurance dates. It is not connected to the car, so fuel left is an estimate.
+- **Log:** every drive, with a replay, badges and road bingo.
+- **Jarvis:** ask by voice or by typing. Answers come from an AI and can be wrong.
 
-Deploy `worker.js`, then open the PWA and use **Set up** to enter the Worker URL.
+## How it is made
+One web page on GitHub Pages, and a small private server (a Cloudflare Worker) that holds the keys. There are no keys, addresses or drives in this repository. Your places and drives stay on your phone, unless you turn on cloud backup to your own Worker. Questions, routes and searches go through that Worker to the services below.
 
-## What works in this increment
-- Existing AI chat and browser speech features remain.
-- Destination lookup uses Open-Meteo geocoding and forecast endpoints. No Open-Meteo API key is needed for this non-commercial prototype; follow Open-Meteo terms and attribution requirements.
-- Weather card shows current conditions, apparent temperature, wind/gusts, precipitation and today's forecast, with a retrieval timestamp and source attribution.
-- Worker validates request shape and limits message lengths/count, handles invalid JSON and upstream timeouts, and does not expose the Anthropic secret to the browser.
-- Service worker updates its cache version and avoids caching cross-origin API requests. The UI validates the weather response and avoids rendering raw JavaScript object values as error text.
+## Please drive safely
+Set your route before you set off and keep your phone in a holder. Directions, speed limits and warnings can be wrong or out of date. Road signs come first.
 
-## Important limitations before public use
-- Weather is for the destination only, not yet a route-corridor or arrival-time forecast.
-- Fuel Finder, traffic, roadworks and news are not connected yet. The app must not claim otherwise.
-- `ALLOWED_ORIGIN` / CORS is not authentication: non-browser clients can forge an Origin header. Before public use, add rate limiting (e.g. Cloudflare rate limiting or a Durable Object), abuse monitoring, and spend alerts. Consider a private access mechanism if the Worker should only be used by you.
-- No automatic route calculation or fuel station ranking yet. Fuel Finder integration requires confirming the current API access/authentication requirements and handling its terms correctly.
+## Credits
+**Maps and roads**
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the Open Database Licence. Also used through Overpass, Photon and VersaTiles.
+- Map © [MapTiler](https://www.maptiler.com/copyright/) when a MapTiler key is set, otherwise [VersaTiles](https://versatiles.org).
+- Routes, traffic, speed limits and search © TomTom.
+- Maps are drawn with MapLibre GL JS.
 
-## Local sanity checks
-Run `node --check worker.js` and inspect `index.html` in a browser. Test a valid town, an unknown town, missing Worker URL, unavailable weather service and a normal chat request before replacing the live deployment.
+**Weather**
+- [Weather data by Open-Meteo.com](https://open-meteo.com), CC BY 4.0, simplified for display. Includes Met Office, Copernicus and GeoNames data.
+- [Weather data by RainViewer](https://www.rainviewer.com).
+- Met Office Weather Warnings, © Crown copyright, Met Office.
+
+**Public data**
+- Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/): GOV.UK Fuel Finder, GOV.UK bank holidays, data.police.uk, and Department for Transport road safety data.
+- This uses Environment Agency flood and river level data from the real-time data API (Beta).
+- Through postcodes.io: Contains Ordnance Survey data © Crown copyright and database right 2025. Contains Royal Mail data © Royal Mail copyright and database right 2025. Contains National Statistics data © Crown copyright and database right 2025. Contains NRS data © Crown copyright and database right 2025.
+
+**Everything else**
+- Aircraft: [adsb.lol](https://www.adsb.lol), ODbL 1.0, and [adsb.fi](https://adsb.fi).
+- Place facts: [Wikipedia](https://en.wikipedia.org), CC BY-SA 4.0, shortened.
+- Headlines: BBC News and Google News. Each story belongs to its publisher.
+- Conversation: Claude, by Anthropic. Optional voice: elevenlabs.io.
+- Typeface: Schibsted Grotesk. Copyright 2023 The Schibsted-Grotesk Project Authors (https://github.com/schibsted/schibsted-grotesk). Licensed under the [SIL Open Font License 1.1](https://scripts.sil.org/OFL). The copy here has fewer characters than the original.
+
+None of these organisations endorses this app.

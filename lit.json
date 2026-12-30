@@ -1,0 +1,32 @@
+{
+  "id": "/JARVIS/",
+  "name": "Jarvis",
+  "short_name": "Jarvis",
+  "description": "Know when to leave, see the road ahead and drive there calmly. A driving assistant for UK roads.",
+  "lang": "en-GB",
+  "start_url": "./?look=lit",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0b0b",
+  "theme_color": "#0a0b0b",
+  "categories": [
+    "navigation",
+    "travel",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-lit.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-lit.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
