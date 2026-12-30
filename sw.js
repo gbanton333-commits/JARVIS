@@ -1,10 +1,11 @@
-// JARVIS service worker v84.1: always fetches the latest app, works offline, shows alerts.
-const C = 'jarvis-v87', F = ['./', 'index.html', 'manifest.json'];
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' })))).catch(() => {})); });
+// JARVIS service worker v88: always fetches the latest app, works offline, shows alerts.
+const C = 'jarvis-v91', PAGE = './';
+/* the page itself must arrive whole, or this version is not installed and the old saved copy stays */
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(async c => { await c.add(new Request(PAGE, { cache: 'reload' })); await c.add('manifest.json').catch(() => {}); })); });
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== C && k !== 'jarvis-tts') await caches.delete(k);
+  let old = 0; for (const k of await caches.keys()) if (/^jarvis-(?!tts$)/.test(k) && k !== C) { old = 1; await caches.delete(k); }   // other apps on this address keep theirs
   await self.clients.claim();
-  for (const c of await self.clients.matchAll({ type: 'window' })) { try { c.navigate(c.url); } catch (x) {} }   // load the new version straight away
+  if (old) for (const c of await self.clients.matchAll({ type: 'window' })) c.postMessage({ fresh: 1 });   // never reload from here: somebody may be driving. The page reloads itself when it is safe
 })()));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
@@ -12,11 +13,13 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.match(e.request).then(h => h || fetch(e.request).then(r => { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); return r; })));
     return;
   }
-  const nav = e.request.mode === 'navigate';
-  e.respondWith(fetch(nav ? e.request.url : e.request, nav ? { cache: 'no-store' } : undefined).then(r => {
-    if (r.ok && new URL(e.request.url).origin === location.origin) { const c = r.clone(); caches.open(C).then(x => x.put(e.request, c)); }
-    return r;
-  }).catch(() => caches.match(e.request)));
+  const u = new URL(e.request.url); if (u.origin !== location.origin) return;
+  const page = e.request.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname), key = page ? PAGE : u.origin + u.pathname;   // one saved copy, whatever ?v= or ?cmd= follows
+  const net = fetch(page ? e.request.url : e.request, page ? { cache: 'no-store' } : undefined);
+  const saved = net.then(r => { if (!r.ok) return; const c = r.clone(); return caches.open(C).then(x => x.put(key, c)); }); e.waitUntil(saved.catch(() => {}));
+  if (!page) { e.respondWith(net.catch(async x => (await caches.match(key)) || Promise.reject(x))); return; }
+  /* newest page if it arrives within 4 seconds, otherwise the saved one, so a weak signal never means a blank screen */
+  e.respondWith(Promise.race([saved.then(() => net), new Promise(r => setTimeout(r, 4000))]).catch(() => 0).then(async r => (r && r.ok ? r : (await caches.match(PAGE)) || net)));
 });
 self.addEventListener('push', e => {
   let d = {};
@@ -27,7 +30,7 @@ self.addEventListener('notificationclick', e => {
   e.notification.close();
   const url = (e.notification.data && e.notification.data.url) || './';
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
-    for (const c of list) { if ('focus' in c) { if (c.navigate) c.navigate(url); return c.focus(); } }
-    return self.clients.openWindow(url);
+    const c = list.find(x => x.url.startsWith(self.registration.scope) && 'focus' in x); if (!c) return self.clients.openWindow(url);
+    c.postMessage({ go: url }); return c.focus();   // the open page decides what to do with it: a drive in progress is never reloaded
   }));
 });
