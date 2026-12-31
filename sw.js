@@ -1,5 +1,5 @@
-// JARVIS service worker v94: always fetches the latest app, works offline, shows alerts.
-const C = 'jarvis-v97', PAGE = './', LIB = 'jarvis-lib-5.10.0';   // the map engine has its own shelf: a megabyte that only changes with its number
+// JARVIS service worker v95: always fetches the latest app, works offline, shows alerts.
+const C = 'jarvis-v98', PAGE = './', LIB = 'jarvis-lib-5.10.0';   // the map engine has its own shelf: a megabyte that only changes with its number
 /* the page itself must arrive whole, or this version is not installed and the old saved copy stays */
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(async c => { await c.add(new Request(PAGE, { cache: 'reload' })); await c.add('manifest.json').catch(() => {}); })); });
 self.addEventListener('activate', e => e.waitUntil((async () => {

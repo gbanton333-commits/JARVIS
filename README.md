@@ -30,6 +30,7 @@ Set your route before you set off and keep your phone in a holder. Directions, s
 - [Weather data by Open-Meteo.com](https://open-meteo.com), CC BY 4.0, simplified for display. Includes Met Office, Copernicus and GeoNames data.
 - [Weather data by RainViewer](https://www.rainviewer.com).
 - Met Office Weather Warnings, © Crown copyright, Met Office.
+- Aurora alerts: [AuroraWatch UK](https://aurorawatch.lancs.ac.uk), Lancaster University.
 
 **Public data**
 - Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/): GOV.UK Fuel Finder, GOV.UK bank holidays, data.police.uk, and Department for Transport road safety data.
